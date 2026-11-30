@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ragbench-eval"
-version = "1.1.1"
+version = "1.2.0"
 description = "Evaluate any retriever on BEIR-format data: nDCG, recall and MRR with bootstrap confidence intervals and paired comparisons."
 readme = "README.md"
 requires-python = ">=3.10"

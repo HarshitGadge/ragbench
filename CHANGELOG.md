@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (unreleased)
 
 - Results: both faithfulness judges scored against RAGTruth's 875 human-labelled QA
   answers, committed under `results/faithfulness/ragtruth-qa/` and rendered in the README.
@@ -33,7 +33,7 @@
 - The benchmark runs Hybrid and Rerank too, one job per dataset, and the README shows
   one paired comparison per pair of runs.
 
-## 1.1.1 (unreleased)
+## 1.1.1
 
 - The distribution is renamed `ragbench-eval`, because PyPI refuses `ragbench` as too
   close to the existing `rag-bench` project. The import name and the `ragbench` command
