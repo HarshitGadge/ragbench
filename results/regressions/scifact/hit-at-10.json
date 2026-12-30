@@ -1,0 +1,390 @@
+{
+  "schema": "ragbench.regress/1",
+  "kind": "retrieval",
+  "metric": "mrr@10",
+  "pass_at": 0.1,
+  "runs": [
+    "bm25",
+    "bm25-stem",
+    "dense-bge-small",
+    "hybrid",
+    "rerank-minilm"
+  ],
+  "steps": [
+    {
+      "before": "bm25",
+      "after": "bm25-stem",
+      "queries": 300,
+      "passed_before": 241,
+      "passed_after": 247,
+      "broke": 5,
+      "fixed": 11,
+      "mean_before": 0.6316,
+      "mean_after": 0.6475,
+      "mean_change": 0.0159
+    },
+    {
+      "before": "bm25-stem",
+      "after": "dense-bge-small",
+      "queries": 300,
+      "passed_before": 247,
+      "passed_after": 257,
+      "broke": 14,
+      "fixed": 24,
+      "mean_before": 0.6475,
+      "mean_after": 0.6846,
+      "mean_change": 0.0371
+    },
+    {
+      "before": "dense-bge-small",
+      "after": "hybrid",
+      "queries": 300,
+      "passed_before": 257,
+      "passed_after": 260,
+      "broke": 12,
+      "fixed": 15,
+      "mean_before": 0.6846,
+      "mean_after": 0.7047,
+      "mean_change": 0.0201
+    },
+    {
+      "before": "hybrid",
+      "after": "rerank-minilm",
+      "queries": 300,
+      "passed_before": 260,
+      "passed_after": 255,
+      "broke": 14,
+      "fixed": 9,
+      "mean_before": 0.7047,
+      "mean_after": 0.6656,
+      "mean_change": -0.0391
+    }
+  ],
+  "latest": {
+    "run": "rerank-minilm",
+    "queries": 300,
+    "passed": 255,
+    "new_queries": 0,
+    "regressions": 25,
+    "broke_last_step": 14,
+    "still_broken": 11
+  },
+  "regressions": [
+    {
+      "id": "1245",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "1278",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "1279",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "1280",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "1316",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "213",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "238",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "239",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "314",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "577",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "70",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "768",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "783",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "830",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "1",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "1281",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "431",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "535",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "623",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "870",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "914",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "324",
+      "last_passed_in": "bm25-stem",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "660",
+      "last_passed_in": "bm25-stem",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "1179",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "303",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "file": "results/scifact/bm25.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "bm25"
+    },
+    {
+      "file": "results/scifact/bm25-stem.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "bm25-stem"
+    },
+    {
+      "file": "results/scifact/dense-bge-small.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "dense-bge-small"
+    },
+    {
+      "file": "results/scifact/hybrid.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "hybrid"
+    },
+    {
+      "file": "results/scifact/rerank-minilm.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "rerank-minilm"
+    }
+  ],
+  "meta": {
+    "ragbench": "1.1.1",
+    "command": "ragbench regress results/scifact/bm25.json results/scifact/bm25-stem.json results/scifact/dense-bge-small.json results/scifact/hybrid.json results/scifact/rerank-minilm.json --metric mrr@10 --pass-at 0.1 --out results/regressions/scifact/hit-at-10.json --summary /dev/null"
+  }
+}
