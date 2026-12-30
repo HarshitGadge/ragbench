@@ -15,6 +15,8 @@ import argparse
 import json
 from pathlib import Path
 
+from ragbench.faithfulness import calibration
+
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = "ragbench.leaderboard/1"
 REPO = "https://github.com/HarshitGadge/ragbench"
@@ -78,6 +80,7 @@ def build(results_dir: Path) -> dict:
                 "params": data["params"],
                 "faithfulness": data["summary"]["faithfulness"],
                 "agreement": data.get("agreement"),
+                "calibration": calibration(data["answers"]) if data.get("agreement") else None,
                 "source": _provenance(data["meta"]),
                 "file": _url(path, results_dir),
             }
