@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `ragbench.judges:MiniCheck`: MiniCheck-Flan-T5-Large as a faithfulness judge, with
+  the `nli` extra. The contexts are joined and chunked as in the authors' code, so a
+  claim can draw on more than one passage. The human-label workflow scores it on
+  ragtruth-qa in 32 shards.
 - Judge calibration against human labels: faithfulness runs with labels now report
   Cohen's kappa between the judge's pass/fail and the labels, Spearman's rank
   correlation, and the false-pass and false-fail rates with Wilson 95% intervals.

@@ -308,6 +308,14 @@ natural-language-inference model locally, by default DeBERTa-v3-base trained on 
 FEVER and ANLI, and takes a claim's support as the highest probability that one
 context entails it. Choose another three-way NLI model with `--param model=<hub id>`.
 
+`ragbench.judges:MiniCheck` runs [MiniCheck-Flan-T5-Large](https://github.com/Liyan06/MiniCheck)
+(Tang, Laban and Durrett, EMNLP 2024; MIT licence), a 770M-parameter model trained to
+say whether a document supports a sentence-level claim, on ANLI and synthetic data
+rather than on RAGTruth. It needs the same `nli` extra. As in the authors' code, the
+contexts are joined and split into chunks of at most 500 words at sentence ends, and a
+claim's support is the model's highest probability of "supported" over the chunks, so
+a claim that draws on two passages can still be supported.
+
 To check a judge against people, `ragbench download ragtruth-qa` builds 875 answers
 from the question-answering test split of [RAGTruth](https://github.com/ParticleMedia/RAGTruth)
 (MIT licence), written by six LLMs and labelled unfaithful wherever annotators marked
@@ -321,8 +329,8 @@ ragbench faithfulness --answers data/ragtruth-qa/answers.jsonl --judge ragbench.
 
 A long run can be split with `--shard K/N` (the K-th of N slices, K from 0) and joined
 with `ragbench faithfulness-merge shard-*.json --out result.json`, which gives the same
-file as one unsplit run. The Faithfulness workflow scores the NLI judge this way, in 16
-shards, and commits both judges' results to
+file as one unsplit run. The Faithfulness workflow scores the NLI judge this way in 16
+shards and MiniCheck in 32, and commits every judge's results to
 [`results/faithfulness/`](results/faithfulness). This table is generated from them:
 
 <!-- faithfulness:start -->
