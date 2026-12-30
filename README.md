@@ -13,6 +13,8 @@ get numbers you can defend: nDCG@10, Recall@10/100 and MRR@10 per query, a boots
   seed, Python and RAGBench versions, and every per-query score.
 - **A CI gate.** A GitHub Action fails a pull request when retrieval quality drops
   below a committed baseline, the way a coverage check does for tests.
+- **Questions that used to pass.** Lists every question an earlier version of your
+  system got right and the latest gets wrong, even when the mean went up.
 - **Answer faithfulness.** Scores whether generated answers are supported by their
   retrieved contexts, with a pluggable judge and a check against human labels.
 
@@ -256,6 +258,63 @@ A retriever given as `path/to/file.py:Name` needs no `install`. Inputs `params` 
 to gate on `recall@5`), `extras` and `python-version` are
 optional too; see [`action.yml`](action.yml). Re-run the baseline
 command and commit the file when you mean to change the baseline.
+
+## Catch questions that used to pass
+
+A gate compares means, and a mean can rise while single questions break: a change that
+fixes a few questions and breaks almost as many looks like a small gain. Coding-agent
+benchmarks see the same thing across turns: in
+[3DGameAgentBench](https://alphaxiv.org/abs/2612.41291), builds that passed every
+final-turn test often failed a test from an earlier turn.
+
+`ragbench regress` checks each question on its own. Give it the runs of your system
+oldest first, one per change, and say what passing means for one question:
+
+```bash
+ragbench regress v1.json v2.json v3.json --metric mrr@10 --pass-at 0.1
+```
+
+A question is a regression when it passed in any earlier run and fails in the latest,
+so a question that broke two changes ago and stayed broken is still listed, with the
+last run it passed in and its score in every run. Questions can be added between runs:
+each counts from the first run that scored it. What must not change is how an existing
+question is judged, so runs on different splits, depths or cutoffs are refused.
+
+It reads retrieval results (`--metric`, with `--pass-at 0.1` on `mrr@10` meaning a
+relevant document in the top 10) and faithfulness results (each answer's faithfulness,
+with `--pass-at 1.0` meaning every claim supported; runs must use the same judge). For a
+CI check, `--max-regressions N` exits 1 when more than N questions regressed, and the
+job summary lists them. `--out` writes every regression and each run's score to JSON.
+
+Run on the committed benchmark results, in the order the retrievers were added, it
+shows that every change broke questions an earlier retriever answered, including the
+ones that raised the mean. [`scripts/regressions.sh`](scripts/regressions.sh) writes
+[`results/regressions/`](results/regressions), and this table is generated from it:
+
+<!-- regressions:start -->
+| dataset | change | passing before | passing after | broke | fixed | mean change |
+|---|---|---|---|---|---|---|
+| arguana | bm25 to bm25-stem | 958 | 934 | 77 | 53 | -0.0005 mrr@10 |
+| arguana | bm25-stem to dense-bge-small | 934 | 1200 | 51 | 317 | +0.1965 mrr@10 |
+| arguana | dense-bge-small to hybrid | 1200 | 1171 | 101 | 72 | -0.0536 mrr@10 |
+| arguana | hybrid to rerank-minilm | 1171 | 1032 | 207 | 68 | -0.1136 mrr@10 |
+| nfcorpus | bm25 to bm25-stem | 218 | 222 | 5 | 9 | +0.0125 mrr@10 |
+| nfcorpus | bm25-stem to dense-bge-small | 222 | 228 | 20 | 26 | +0.0075 mrr@10 |
+| nfcorpus | dense-bge-small to hybrid | 228 | 235 | 11 | 18 | +0.0425 mrr@10 |
+| nfcorpus | hybrid to rerank-minilm | 235 | 236 | 9 | 10 | +0.0135 mrr@10 |
+| scifact | bm25 to bm25-stem | 241 | 247 | 5 | 11 | +0.0159 mrr@10 |
+| scifact | bm25-stem to dense-bge-small | 247 | 257 | 14 | 24 | +0.0371 mrr@10 |
+| scifact | dense-bge-small to hybrid | 257 | 260 | 12 | 15 | +0.0201 mrr@10 |
+| scifact | hybrid to rerank-minilm | 260 | 255 | 14 | 9 | -0.0391 mrr@10 |
+
+A question passes when mrr@10 >= 0.1, that is when a relevant document is in the top 10. Each row counts the questions both runs scored.
+
+- arguana: rerank-minilm passes 1032 of 1406, and 281 of the questions it fails passed in an earlier run (207 broke in the last change, 74 broke earlier and stayed broken)
+- nfcorpus: rerank-minilm passes 236 of 323, and 18 of the questions it fails passed in an earlier run (9 broke in the last change, 9 broke earlier and stayed broken)
+- scifact: rerank-minilm passes 255 of 300, and 25 of the questions it fails passed in an earlier run (14 broke in the last change, 11 broke earlier and stayed broken)
+
+Computed from the benchmark result files in results/; ragbench 1.1.1, commit f4cb14b, workflow run [45949717691](https://github.com/HarshitGadge/ragbench/actions/runs/45949717691).
+<!-- regressions:end -->
 
 ## Score answer faithfulness
 
