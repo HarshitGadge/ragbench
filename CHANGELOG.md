@@ -12,6 +12,14 @@
   `ragbench calibrate` recomputes them from saved result files, and `--threshold`
   re-judges each claim from its stored support without running the judge again. The
   README and `leaderboard.json` show both judges' calibration on ragtruth-qa.
+- `ragbench regress`: given runs oldest first, lists every question that passed in an
+  earlier run and fails in the latest, with the last run it passed in and its score in
+  each run, and counts what each change broke and fixed. Reads retrieval and
+  faithfulness results; `--max-regressions` makes it a CI check. Questions added between
+  runs count from the run that first scored them.
+- Results: `results/regressions/` runs it over the committed benchmark results, in the
+  order the retrievers were added, and the README shows the table.
+
 - Results: both faithfulness judges scored against RAGTruth's 875 human-labelled QA
   answers, committed under `results/faithfulness/ragtruth-qa/` and rendered in the README.
 - `ragbench faithfulness --shard K/N` scores one slice of the answers, and

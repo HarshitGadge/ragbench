@@ -1,0 +1,3206 @@
+{
+  "schema": "ragbench.regress/1",
+  "kind": "retrieval",
+  "metric": "mrr@10",
+  "pass_at": 0.1,
+  "runs": [
+    "bm25",
+    "bm25-stem",
+    "dense-bge-small",
+    "hybrid",
+    "rerank-minilm"
+  ],
+  "steps": [
+    {
+      "before": "bm25",
+      "after": "bm25-stem",
+      "queries": 1406,
+      "passed_before": 958,
+      "passed_after": 934,
+      "broke": 77,
+      "fixed": 53,
+      "mean_before": 0.3203,
+      "mean_after": 0.3198,
+      "mean_change": -0.0005
+    },
+    {
+      "before": "bm25-stem",
+      "after": "dense-bge-small",
+      "queries": 1406,
+      "passed_before": 934,
+      "passed_after": 1200,
+      "broke": 51,
+      "fixed": 317,
+      "mean_before": 0.3198,
+      "mean_after": 0.5163,
+      "mean_change": 0.1965
+    },
+    {
+      "before": "dense-bge-small",
+      "after": "hybrid",
+      "queries": 1406,
+      "passed_before": 1200,
+      "passed_after": 1171,
+      "broke": 101,
+      "fixed": 72,
+      "mean_before": 0.5163,
+      "mean_after": 0.4627,
+      "mean_change": -0.0536
+    },
+    {
+      "before": "hybrid",
+      "after": "rerank-minilm",
+      "queries": 1406,
+      "passed_before": 1171,
+      "passed_after": 1032,
+      "broke": 207,
+      "fixed": 68,
+      "mean_before": 0.4627,
+      "mean_after": 0.3491,
+      "mean_change": -0.1136
+    }
+  ],
+  "latest": {
+    "run": "rerank-minilm",
+    "queries": 1406,
+    "passed": 1032,
+    "new_queries": 0,
+    "regressions": 281,
+    "broke_last_step": 207,
+    "still_broken": 74
+  },
+  "regressions": [
+    {
+      "id": "test-culture-ahrtsdlgra-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-ascidfakhba-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-ascidfakhba-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-cgeeghwmeo-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-cgeeghwmeo-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-mmciahbans-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-mthbah-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-aihbiahr-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-aihwbasmn-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-aihwbasmn-con05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-dfiphbgs-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-efsappgdfp-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-efsappgdfp-con05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-eifdfaihs-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-eifpgdff-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-phwnaccpdt-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-beghwbh-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-bepighbdb-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-bepighbdb-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-beplcpdffe-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-egecegphw-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-egiahbwaka-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-egppphbcb-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-egppphbcb-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epegiahsc-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epehwmrbals-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epehwmrbals-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epiasghbf-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epsihbdns-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epsihbdns-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epsihbdns-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-eptpghdtre-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-fiahwpamu-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-fiahwpamu-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-thhghwhwift-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-thsptr-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-thsptr-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-thsptr-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-egtuscpih-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-pshhghwpba0-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-pstrgsehwt-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-pstrgsehwt-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-pteuhwfphe-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-pteuhwfphe-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-tuhwastua-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-tuhwastua-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-udfakusma-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-udfakusma-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-ughbuesbf-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-xeegshwfeu-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-xeegshwfeu-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-xeegshwfeu-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-aiahwagit-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-assgbatj-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-chbwtlgcc-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-opecewiahw-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-fsaphgiap-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwbmclg-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwbmclg-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwprhs-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwprhs-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwprhs-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-nshbbsbfb-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-nshbbsbfb-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-nshbcsbawc-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-radhbsshr-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-radhbsshr-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-ahiahbgbsp-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.2,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-ahiahbgbsp-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-dhghhbampt-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-dhghwapgd-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-dhiacihwph-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-dhpelhbass-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-hdond-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-hgwhwbjfs-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-hgwhwbjfs-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-hpehwadvoee-con05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-hpehwadvoee-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aahwstdrtfm-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aahwstdrtfm-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aahwstdrtfm-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aegmeppghw-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aghbfcpspr-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aghwrem-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aghwrem-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aglhrilhb-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-amehbuaisji-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-appghblsba-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-appghblsba-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-apwhbaucmip-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-apwhbaucmip-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-bldimehbn-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-bmaggiahbl-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-eghrhbeusli-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-ehbfe-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-eiahwpamu-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-eiahwpamu-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-epdlhfcefp-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-epglghbni-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-ghwcitca-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gmehbisrip1b-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gmehwasr-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gmehwasr-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gmehwasr-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gmehwasr-con05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gmehwasr-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gpdwhwcusa-con05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gsciidffe-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gsciidffe-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-iighbopcc-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-iighbopcc-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-ipecfiepg-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-ipecfiepg-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-iwiaghbss-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-miasimyhw-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-miasimyhw-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-segiahbarr-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-sepiahbaaw-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-siacphbnt-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-ssiarcmhb-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-ssiarcmhb-con05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cpilhbishioe-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cpilhbishioe-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cpilhbishioe-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cplgpshwdp-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cplgpshwdp-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cplgpshwdp-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cplgpshwdp-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-hrpepthwuto-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-hrpepthwuto-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-ilppppghb-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-ilppppghb-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-ilppppghb-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-lghbacpsba-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-phwmfri-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-rmelhrilhbiw-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-rmelhrilhbiw-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-sdiflhrdffe-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-sdiflhrdffe-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-sdiflhrdffe-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-tahglcphsld-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.5,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-thgglcplgphw-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-tlcplghwfne-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-umtlilhotac-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-umtlilhotac-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-apessghwba-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-apessghwba-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-apessghwba-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-elhbrd-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-eppphwlrtjs-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-eppphwlrtjs-pro05a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-npppmhwup-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-npppmhwup-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-pphbclsbs-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-pppthbtcb-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-cdfsaphgiap-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-cdmaggpdgdf-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-cpecfiepg-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-dhwem-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-eppghwgpi-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-epvhbfsmsaop-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-ghbgussbsbt-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.1667,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-glghssi-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-grcrgshwbr-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-gvhwhnerse-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-mtpghwaacb-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.5,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-mtpghwaacb-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-mtpghwaacb-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-mtpghwaacb-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-nlpdwhbusbuc-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-oapdhwinkp-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-oepdlhfcefp-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-oeplhbuwhmi-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-pgsimhwoia-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-pgsimhwoia-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-pgsimhwoia-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-ypppdghwid-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-ypppdghwid-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-ypppdghwid-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-ypppgvhwmv-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-cmrsgfhbr-con03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.1,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-frghbbgi-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.125,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-grcrgshwbr-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-wcprrgrhbmi-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-wcprrgrhbmi-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-yercfrggms-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-yercfrggms-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-yercfrggms-pro06a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-yercfrggms-pro07a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.1,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-ascidfakhba-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.1111,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-ciidfaihwc-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-cpisydfphwj-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 1.0,
+        "bm25-stem": 1.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-dssghsdmd-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-nsihwbtiss-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-nsihwbtiss-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-nsihwbtiss-pro04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-wsihwclscaaw-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.1111,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-wsihwclscaaw-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.5,
+        "dense-bge-small": 1.0,
+        "hybrid": 1.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-cpisydfphwj-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.3333,
+        "bm25-stem": 0.3333,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-epiasghbf-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.1667,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-epiasghbf-pro01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.25,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.25,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-epsihbdns-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-epsihbdns-pro02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-ghbgqeaaems-con02a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.1429,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-mmcpsgfhbf-con04a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.125,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.3333,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-sport-otshwbe2uuyt-con01a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.25,
+        "bm25-stem": 0.2,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.5,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-sport-otshwbe2uuyt-pro03a",
+      "last_passed_in": "hybrid",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.2,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-ascidfakhba-con04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-cgeeghwmeo-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-culture-mmctghwbsa-pro02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-aihwbasmn-pro02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-eifdfaihs-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-digital-freedoms-eifdfaihs-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-beghwbh-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epehwmrbals-con01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epiasghbf-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epsihbdns-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-thhghwhwift-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-education-udfakusma-pro02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-chbwtlgcc-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-chbwtlgcc-pro04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-opecewiahw-pro04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwprhs-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwprhs-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-nshbcsbawc-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-ahiahbgbsp-pro05a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-dhghwapgd-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-dhgsshbesbc-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-health-hpehwadvoee-con01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aglhrilhb-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aglhrilhb-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-aglhrilhb-pro04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-amehbuaisji-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-apwhbaucmip-pro02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-bmaggiahbl-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-epglghbni-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gmehbisrip1b-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gsciidffe-con01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-ipecfiepg-con04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-iwiaghbss-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-cplgpshwdp-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-lghwpcctcc-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-lgplhbssbco-con01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-lgplhbssbco-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-sdfclhrppph-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-sdiflhrdffe-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-tahglcphsld-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-law-tahglcphsld-pro05a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.3333,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-apessghwba-con05a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.25,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-npegiepp-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-pppgshbsd-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-cdmaggpdgdf-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.5,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-dhbanhrnw-con01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-eppghwgpi-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-eppghwlrba-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-epvhbfsmsaop-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-grcrgshwbr-pro04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-oapdhwinkp-pro01a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-politics-oeplhbuwhmi-con04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.2,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-grcrgshwbr-pro04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1429,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-ascidfakhba-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-ascidfakhba-con04a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-ascidfakhba-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-ciidfaihwc-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-ciidfaihwc-pro02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 1.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-epiasghbf-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.125,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-epsihbdns-con03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-epsihbdns-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1111,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-mmcpsgfhbf-pro03a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-simhbrasnba-con02a",
+      "last_passed_in": "dense-bge-small",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.1667,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-fsaphgiap-pro03a",
+      "last_passed_in": "bm25-stem",
+      "history": {
+        "bm25": 0.0,
+        "bm25-stem": 0.125,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-free-speech-debate-ldhwbmclg-con01a",
+      "last_passed_in": "bm25-stem",
+      "history": {
+        "bm25": 0.1667,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-gsciidffe-pro04a",
+      "last_passed_in": "bm25-stem",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-msgfhwbamec-pro01a",
+      "last_passed_in": "bm25-stem",
+      "history": {
+        "bm25": 0.2,
+        "bm25-stem": 0.1429,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-economy-epegiahsc-con01a",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-environment-ehwsnwu-con02a",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-international-iiahwagit-pro01a",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-philosophy-elhbrd-con04a",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-religion-cmrsgfhbr-pro01a",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-science-eassgbatj-pro02a",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1111,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    },
+    {
+      "id": "test-society-tsmihwurpp-pro03a",
+      "last_passed_in": "bm25",
+      "history": {
+        "bm25": 0.1429,
+        "bm25-stem": 0.0,
+        "dense-bge-small": 0.0,
+        "hybrid": 0.0,
+        "rerank-minilm": 0.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "file": "results/arguana/bm25.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "bm25"
+    },
+    {
+      "file": "results/arguana/bm25-stem.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "bm25-stem"
+    },
+    {
+      "file": "results/arguana/dense-bge-small.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "dense-bge-small"
+    },
+    {
+      "file": "results/arguana/hybrid.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "hybrid"
+    },
+    {
+      "file": "results/arguana/rerank-minilm.json",
+      "ragbench": "1.1.1",
+      "git_sha": "f4cb14b7128de4a3a4e36336fdd6640aaaa80ff5",
+      "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/45949717691",
+      "run": "rerank-minilm"
+    }
+  ],
+  "meta": {
+    "ragbench": "1.1.1",
+    "command": "ragbench regress results/arguana/bm25.json results/arguana/bm25-stem.json results/arguana/dense-bge-small.json results/arguana/hybrid.json results/arguana/rerank-minilm.json --metric mrr@10 --pass-at 0.1 --out results/regressions/arguana/hit-at-10.json --summary /dev/null"
+  }
+}

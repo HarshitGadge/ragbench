@@ -3,8 +3,9 @@
     python scripts/update_readme.py           # rewrite README.md
     python scripts/update_readme.py --check   # exit 1 if README.md is out of date (CI)
 
-Nothing between the markers is typed by hand: the table comes from the result files
-and the comparison lines from each dataset's compare*.json files.
+Nothing between the markers is typed by hand: the table comes from the result files,
+the comparison lines from each dataset's compare*.json files, and the regression table
+from results/regressions/.
 """
 
 from __future__ import annotations
@@ -22,6 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 # Optional second block: faithfulness judges checked against human labels.
 F_START, F_END = "<!-- faithfulness:start -->", "<!-- faithfulness:end -->"
+# Optional third block: questions that an earlier run passed and a later one fails.
+R_START, R_END = "<!-- regressions:start -->", "<!-- regressions:end -->"
 
 
 def _source(metas: list[dict]) -> str:
@@ -143,6 +146,44 @@ def _calibration_table(runs: list[tuple[str, dict]]) -> list[str]:
     ]
 
 
+def render_regressions(results_dir: Path) -> str:
+    """Table of `ragbench regress` files in results_dir/regressions/<dataset>/*.json."""
+    files = sorted((results_dir / "regressions").glob("*/*.json"))
+    if not files:
+        return "No regression results yet. Run `bash scripts/regressions.sh`.\n"
+    lines = [
+        "| dataset | change | passing before | passing after | broke | fixed | mean change |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    totals, metas = [], []
+    for path in files:
+        r = json.loads(path.read_text(encoding="utf-8"))
+        dataset = path.parent.name
+        for s in r["steps"]:
+            change = s["mean_change"]
+            lines.append(
+                f"| {dataset} | {s['before']} to {s['after']} | {s['passed_before']} | "
+                f"{s['passed_after']} | {s['broke']} | {s['fixed']} | "
+                f"{change:+.4f} {r['metric']} |"
+            )
+        latest = r["latest"]
+        totals.append(
+            f"- {dataset}: {latest['run']} passes {latest['passed']} of {latest['queries']}, "
+            f"and {latest['regressions']} of the questions it fails passed in an earlier run "
+            f"({latest['broke_last_step']} broke in the last change, "
+            f"{latest['still_broken']} broke earlier and stayed broken)"
+        )
+        metas.extend(r["sources"])
+        metric, pass_at = r["metric"], r["pass_at"]
+    lines.append(
+        f"\nA question passes when {metric} >= {pass_at:g}, that is when a relevant document "
+        "is in the top 10. Each row counts the questions both runs scored.\n"
+    )
+    lines.extend(totals)
+    lines.append(f"\nComputed from the benchmark result files in results/; {_source(metas)}.\n")
+    return "\n".join(lines)
+
+
 def _replace(text: str, start: str, end: str, body: str) -> str:
     head, rest = text.split(start, 1)
     _, tail = rest.split(end, 1)
@@ -163,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
     new = _replace(text, START, END, render(args.results))
     if F_START in new and F_END in new:
         new = _replace(new, F_START, F_END, render_faithfulness(args.results))
+    if R_START in new and R_END in new:
+        new = _replace(new, R_START, R_END, render_regressions(args.results))
     if args.check:
         if new != text:
             print("README results are out of date: run python scripts/update_readme.py")
