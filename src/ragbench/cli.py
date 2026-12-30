@@ -1,4 +1,4 @@
-"""``ragbench`` command line: download, info, run, compare, gate, report, faithfulness."""
+"""``ragbench`` command line: download, info, run, compare, gate, regress, report, faithfulness."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from ragbench.faithfulness import (
     shard,
 )
 from ragbench.gate import MODES, gate
+from ragbench.regress import Scores, regressions
 from ragbench.report import DEFAULT_METRICS, markdown_table
 from ragbench.retriever import load_retriever, parse_params
 from ragbench.runner import RunResult, evaluate
@@ -141,6 +142,32 @@ def _cmd_gate(args: argparse.Namespace) -> int:
         with open(summary, "a", encoding="utf-8") as fh:
             fh.write(result.markdown())
     return 0 if result.passed else 1
+
+
+def _cmd_regress(args: argparse.Namespace) -> int:
+    if args.max_regressions is not None and args.max_regressions < 0:
+        raise ValueError("--max-regressions can't be negative")
+    runs = [Scores.load(p, args.metric) for p in args.runs]
+    result = regressions(runs, pass_at=args.pass_at, metric=args.metric)
+    for line in result.lines(show=args.show):
+        print(line)
+    if args.out:
+        result.save(
+            args.out,
+            meta={"ragbench": __version__, "command": "ragbench " + shlex.join(args.argv)},
+        )
+        print(f"wrote {args.out}", file=sys.stderr)
+    summary = args.summary or os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as fh:
+            fh.write(result.markdown())
+    if args.max_regressions is not None and len(result.regressions) > args.max_regressions:
+        print(
+            f"FAIL: {len(result.regressions)} regressions, more than the "
+            f"{args.max_regressions} allowed"
+        )
+        return 1
+    return 0
 
 
 def _cmd_report(args: argparse.Namespace) -> int:
@@ -302,6 +329,41 @@ def build_parser() -> argparse.ArgumentParser:
         help="append a Markdown summary here (default: $GITHUB_STEP_SUMMARY if set)",
     )
     p.set_defaults(func=_cmd_gate)
+
+    p = sub.add_parser(
+        "regress",
+        help="list questions that passed in an earlier run and fail in the latest",
+        description="Check each question in the latest run against every earlier run, "
+        "oldest first. A question passes when its score is at least --pass-at; it is a "
+        "regression when it passed in an earlier run and fails now, even if the mean rose. "
+        "Takes retrieval results (scored on --metric) or faithfulness results (scored on "
+        "each answer's faithfulness).",
+    )
+    p.add_argument("runs", nargs="+", type=Path, help="result files, oldest first (two or more)")
+    p.add_argument(
+        "--pass-at",
+        type=float,
+        required=True,
+        help="score a question needs to pass, e.g. 0.1 with mrr@10 for a relevant "
+        "document in the top 10, or 1.0 with faithfulness for every claim supported",
+    )
+    p.add_argument(
+        "--metric", default="ndcg@10", help="retrieval metric to score (default ndcg@10)"
+    )
+    p.add_argument(
+        "--max-regressions",
+        type=int,
+        default=None,
+        help="exit 1 when there are more regressions than this (default: only report)",
+    )
+    p.add_argument("--show", type=int, default=10, help="regressions to list (10)")
+    p.add_argument("--out", default=None, help="write the full result to this JSON file")
+    p.add_argument(
+        "--summary",
+        default=None,
+        help="append a Markdown summary here (default: $GITHUB_STEP_SUMMARY if set)",
+    )
+    p.set_defaults(func=_cmd_regress)
 
     p = sub.add_parser(
         "faithfulness",
