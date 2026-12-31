@@ -367,6 +367,14 @@ natural-language-inference model locally, by default DeBERTa-v3-base trained on 
 FEVER and ANLI, and takes a claim's support as the highest probability that one
 context entails it. Choose another three-way NLI model with `--param model=<hub id>`.
 
+`ragbench.judges:MiniCheck` runs [MiniCheck-Flan-T5-Large](https://github.com/Liyan06/MiniCheck)
+(Tang, Laban and Durrett, EMNLP 2024; MIT licence), a 770M-parameter model trained to
+say whether a document supports a sentence-level claim, on ANLI and synthetic data
+rather than on RAGTruth. It needs the same `nli` extra. As in the authors' code, the
+contexts are joined and split into chunks of at most 500 words at sentence ends, and a
+claim's support is the model's highest probability of "supported" over the chunks, so
+a claim that draws on two passages can still be supported.
+
 To check a judge against people, `ragbench download ragtruth-qa` builds 875 answers
 from the question-answering test split of [RAGTruth](https://github.com/ParticleMedia/RAGTruth)
 (MIT licence), written by six LLMs and labelled unfaithful wherever annotators marked
@@ -380,21 +388,23 @@ ragbench faithfulness --answers data/ragtruth-qa/answers.jsonl --judge ragbench.
 
 A long run can be split with `--shard K/N` (the K-th of N slices, K from 0) and joined
 with `ragbench faithfulness-merge shard-*.json --out result.json`, which gives the same
-file as one unsplit run. The Faithfulness workflow scores the NLI judge this way, in 16
-shards, and commits both judges' results to
+file as one unsplit run. The Faithfulness workflow scores the NLI judge this way in 16
+shards and MiniCheck in 32, and commits every judge's results to
 [`results/faithfulness/`](results/faithfulness). This table is generated from them:
 
 <!-- faithfulness:start -->
 | Answers | Judge | Faithfulness | AUC vs humans | Accuracy vs humans |
 |---|---|---|---|---|
-| ragtruth-qa (875) | nli-deberta-v3-base | 0.728 (0.711 to 0.747) | 0.695 | 0.457 |
+| ragtruth-qa (875) | minicheck-flan-t5-large | 0.766 (0.749 to 0.783) | 0.764 | 0.554 |
+| ragtruth-qa (875) | nli-deberta-v3-base | 0.730 (0.713 to 0.749) | 0.690 | 0.457 |
 | ragtruth-qa (875) | token-overlap | 0.691 (0.672 to 0.712) | 0.735 | 0.466 |
 
-Faithfulness is the mean share of supported claims per answer, with a 95% bootstrap interval. AUC is the chance a faithful answer outscores an unfaithful one; accuracy calls an answer faithful when every claim is supported; both against the human labels. In ragtruth-qa, 715 of 875 answers are labelled faithful, so calling every answer faithful scores 0.817 accuracy. ragbench 1.1.1, commit 36bd0a2, workflow run [46068806383](https://github.com/HarshitGadge/ragbench/actions/runs/46068806383).
+Faithfulness is the mean share of supported claims per answer, with a 95% bootstrap interval. AUC is the chance a faithful answer outscores an unfaithful one; accuracy calls an answer faithful when every claim is supported; both against the human labels. In ragtruth-qa, 715 of 875 answers are labelled faithful, so calling every answer faithful scores 0.817 accuracy. ragbench 1.1.1, commit c4087c8, workflow run [52842137052](https://github.com/HarshitGadge/ragbench/actions/runs/52842137052).
 
 | Answers | Judge | Kappa | Spearman | False-pass rate | False-fail rate |
 |---|---|---|---|---|---|
-| ragtruth-qa | nli-deberta-v3-base | 0.116 | 0.265 | 0.125 (0.082 to 0.185), 20 of 160 | 0.636 (0.601 to 0.671), 455 of 715 |
+| ragtruth-qa | minicheck-flan-t5-large | 0.218 | 0.365 | 0.050 (0.026 to 0.096), 8 of 160 | 0.534 (0.498 to 0.571), 382 of 715 |
+| ragtruth-qa | nli-deberta-v3-base | 0.114 | 0.259 | 0.131 (0.087 to 0.192), 21 of 160 | 0.635 (0.599 to 0.669), 454 of 715 |
 | ragtruth-qa | token-overlap | 0.153 | 0.320 | 0.031 (0.013 to 0.071), 5 of 160 | 0.646 (0.610 to 0.680), 462 of 715 |
 
 Calibrated against the same human labels, with the run's pass/fail verdict (every claim supported). Kappa is Cohen's kappa between that verdict and the labels (0 is chance agreement, 1 is perfect); Spearman is the rank correlation between the answer's faithfulness score and the labels. The false-pass rate is the share of unfaithful answers the judge passed, the false-fail rate the share of faithful answers it failed, each with a Wilson 95% interval. Recompute with `ragbench calibrate`.

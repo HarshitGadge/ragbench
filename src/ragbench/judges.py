@@ -7,6 +7,9 @@ real judge has to beat, not as a measure of truth.
 
 :class:`NLI` runs a natural-language-inference model over each (context,
 claim) pair. It needs ``pip install 'ragbench-eval[nli]'``.
+
+:class:`MiniCheck` runs MiniCheck-Flan-T5-Large, a model trained to say whether
+a document supports a sentence-level claim. It needs the same extra.
 """
 
 from __future__ import annotations
@@ -132,6 +135,125 @@ class NLI:
 
     def support(self, claim: str, contexts: list[str], question: str = "") -> float:
         return self.support_batch([(claim, contexts, question)])[0]
+
+
+class MiniCheck:
+    """Support = MiniCheck's probability that the retrieved text supports the claim.
+
+    MiniCheck-Flan-T5-Large (Tang, Laban and Durrett, EMNLP 2024; MIT licence) is
+    a 770M-parameter fact-checking model trained on ANLI and synthetic claims,
+    not on RAGTruth. It reads a document and one claim and answers supported or
+    not; its support is the probability of "supported".
+
+    As in the authors' own code, the contexts are joined into one document, split
+    into chunks of at most ``chunk_words`` words at sentence boundaries, and the
+    claim's support is the highest over chunks. So a claim that needs two passages
+    can be supported, unlike with :class:`NLI`, which reads one context at a time.
+    The input format and the two answer-token ids (3 for unsupported, 209 for
+    supported) follow the authors' ``minicheck/inference.py``.
+    """
+
+    def __init__(
+        self,
+        model: str = "lytang/MiniCheck-Flan-T5-Large",
+        chunk_words: int = 500,
+        batch_size: int = 8,
+        max_length: int = 2048,
+        device: str = "cpu",
+        label_ids: tuple[int, int] | list[int] = (3, 209),
+    ) -> None:
+        self.model_name = model
+        self.chunk_words = int(chunk_words)
+        self.batch_size = int(batch_size)
+        self.max_length = int(max_length)
+        self.device = device
+        self.label_ids = tuple(int(i) for i in label_ids)
+        if self.chunk_words < 1 or len(self.label_ids) != 2:
+            raise ValueError("MiniCheck needs chunk_words >= 1 and two label_ids")
+        self._loaded: tuple[Any, Any] | None = None
+
+    def _load(self) -> tuple[Any, Any]:
+        if self._loaded is None:
+            try:
+                import torch  # noqa: F401
+                from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+            except ImportError as exc:  # pragma: no cover - depends on the extra
+                raise ImportError("MiniCheck needs: pip install 'ragbench-eval[nli]'") from exc
+            tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+            model = AutoModelForSeq2SeqLM.from_pretrained(self.model_name)
+            model.to(self.device).eval()
+            self._loaded = (tokenizer, model)
+        return self._loaded
+
+    def chunks(self, contexts: list[str]) -> list[str]:
+        """The joined contexts in chunks of at most ``chunk_words`` words, at sentence ends.
+
+        A single sentence longer than the limit is a chunk of its own.
+        """
+        out: list[str] = []
+        current: list[str] = []
+        count = 0
+        for ctx in contexts:
+            for sentence in _sentences(ctx):
+                n = len(sentence.split())
+                if current and count + n > self.chunk_words:
+                    out.append(" ".join(current))
+                    current, count = [], 0
+                current.append(sentence)
+                count += n
+        if current:
+            out.append(" ".join(current))
+        return out or [""]
+
+    def _predict(self, pairs: list[tuple[str, str]]) -> list[float]:
+        """P(supported) for each (document chunk, claim) pair."""
+        import torch
+
+        tokenizer, model = self._load()
+        no, yes = self.label_ids
+
+        def score(chunk: list[tuple[str, str]]) -> list[float]:
+            enc = tokenizer(
+                [f"predict: {doc}{tokenizer.eos_token}{claim}" for doc, claim in chunk],
+                max_length=self.max_length,
+                truncation=True,
+                padding=True,
+                return_tensors="pt",
+            ).to(self.device)
+            start = torch.zeros((enc["input_ids"].size(0), 1), dtype=torch.long, device=self.device)
+            with torch.inference_mode():
+                logits = model(**enc, decoder_input_ids=start).logits[:, 0, :]
+            probs = torch.softmax(logits[:, [no, yes]].float(), dim=-1)
+            return probs[:, 1].tolist()
+
+        return by_length(pairs, self.batch_size, score)
+
+    def support_batch(self, items: list[tuple[str, list[str], str]]) -> list[float]:
+        pairs: list[tuple[str, str]] = []
+        owner: list[int] = []
+        doc_chunks: dict[tuple[str, ...], list[str]] = {}
+        for i, (claim, contexts, _question) in enumerate(items):
+            key = tuple(contexts)
+            if key not in doc_chunks:
+                doc_chunks[key] = self.chunks(list(contexts))
+            for chunk in doc_chunks[key]:
+                pairs.append((chunk, claim))
+                owner.append(i)
+        best = [0.0] * len(items)
+        if pairs:
+            for i, p in zip(owner, self._predict(pairs), strict=True):
+                best[i] = max(best[i], min(1.0, max(0.0, float(p))))
+        return best
+
+    def support(self, claim: str, contexts: list[str], question: str = "") -> float:
+        return self.support_batch([(claim, contexts, question)])[0]
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def _sentences(text: str) -> list[str]:
+    return [s.strip() for s in _SENTENCE_END.split(text) if s.strip()]
 
 
 def by_length(
