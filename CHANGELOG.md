@@ -5,7 +5,10 @@
 - `ragbench.judges:MiniCheck`: MiniCheck-Flan-T5-Large as a faithfulness judge, with
   the `nli` extra. The contexts are joined and chunked as in the authors' code, so a
   claim can draw on more than one passage. The human-label workflow scores it on
-  ragtruth-qa in 32 shards.
+  ragtruth-qa in 32 shards. On ragtruth-qa it agrees with the labels better than
+  both other judges (AUC 0.764, kappa 0.218, 8 of 160 unfaithful answers passed).
+  The committed results for all three judges now come from that one workflow run;
+  the NLI judge's numbers moved slightly on re-running (AUC 0.695 to 0.690).
 - Judge calibration against human labels: faithfulness runs with labels now report
   Cohen's kappa between the judge's pass/fail and the labels, Spearman's rank
   correlation, and the false-pass and false-fail rates with Wilson 95% intervals.
