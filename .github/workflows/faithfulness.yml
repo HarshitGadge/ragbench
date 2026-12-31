@@ -1,7 +1,8 @@
 name: Faithfulness
 
 # Checks the faithfulness judges against human labels: builds ragtruth-qa (875
-# RAGTruth answers, each labelled by annotators) and scores it with each judge.
+# RAGTruth answers, each labelled by annotators) and scores it with each judge:
+# TokenOverlap, NLI (16 shards) and MiniCheck (32 shards).
 # The result files committed under results/faithfulness/ are this workflow's
 # artifact, unedited; each records the run's URL and the commit it ran on.
 
@@ -80,8 +81,66 @@ jobs:
           name: nli-shard-${{ matrix.shard }}
           path: shards/
 
+  # MiniCheck-Flan-T5-Large: a quick timing run, then 32 shards, because the
+  # model is about four times the size of the NLI judge's.
+  minicheck-speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-minicheck-flan-t5-large
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e '.[nli]'
+      - run: ragbench download ragtruth-qa --dest data
+      - name: Time MiniCheck on the first 40 answers
+        timeout-minutes: 35
+        run: |
+          nproc
+          head -n 40 data/ragtruth-qa/answers.jsonl > /tmp/sample.jsonl
+          time ragbench faithfulness --answers /tmp/sample.jsonl \
+            --judge ragbench.judges:MiniCheck --out /tmp/sample.json
+
+  minicheck-shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-minicheck-flan-t5-large
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e '.[nli]'
+      - run: ragbench download ragtruth-qa --dest data
+      - name: Score shard ${{ matrix.shard }} of 32 with MiniCheck
+        timeout-minutes: 220
+        run: |
+          grep -m1 "model name" /proc/cpuinfo || true
+          nproc
+          ragbench faithfulness --answers data/ragtruth-qa/answers.jsonl \
+            --judge ragbench.judges:MiniCheck --name minicheck-flan-t5-large \
+            --shard ${{ matrix.shard }}/32 --out shards/minicheck-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minicheck-shard-${{ matrix.shard }}
+          path: shards/
+
   ragtruth:
-    needs: nli-shard
+    needs: [nli-shard, minicheck-shard]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -94,7 +153,7 @@ jobs:
         run: ragbench download ragtruth-qa --dest data
       - uses: actions/download-artifact@v4
         with:
-          pattern: nli-shard-*
+          pattern: "*-shard-*"
           path: shards
           merge-multiple: true
       - name: Score with each judge
@@ -107,6 +166,8 @@ jobs:
             --out "$out/token-overlap.json" --quiet
           ls shards
           ragbench faithfulness-merge shards/nli-*.json --out "$out/nli-deberta-v3-base.json"
+          ragbench faithfulness-merge shards/minicheck-*.json \
+            --out "$out/minicheck-flan-t5-large.json"
       - uses: actions/upload-artifact@v4
         with:
           name: faithfulness-results
