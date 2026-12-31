@@ -19,7 +19,10 @@ Answer files are JSON Lines, one answer per line::
 A line may also carry ``"label": 1`` (faithful) or ``0`` (not faithful) from a
 human. With labels, the run also reports how well the judge's scores agree
 with the humans (ROC AUC, and accuracy at the threshold), which is how a judge
-is checked before its scores are trusted.
+is checked before its scores are trusted. :func:`calibration` goes further:
+Cohen's kappa and Spearman's rank correlation with the labels, and how often the
+judge passes an answer the humans failed (the false-pass rate) or fails one they
+passed, each with a Wilson 95% interval.
 """
 
 from __future__ import annotations
@@ -175,6 +178,112 @@ def roc_auc(scores: Sequence[float], labels: Sequence[int]) -> float:
     return u / (len(pos) * len(neg))
 
 
+def _average_ranks(values: Sequence[float]) -> list[float]:
+    """1-based ranks with ties sharing their average rank."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    ranks = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return ranks
+
+
+def spearman(x: Sequence[float], y: Sequence[float]) -> float | None:
+    """Spearman's rank correlation (Pearson's r on average ranks); None if either is constant."""
+    if len(x) != len(y):
+        raise ValueError(f"spearman needs equal lengths ({len(x)} != {len(y)})")
+    if len(x) < 2:
+        return None
+    rx, ry = _average_ranks(x), _average_ranks(y)
+    mx, my = statistics.fmean(rx), statistics.fmean(ry)
+    cov = sum((a - mx) * (b - my) for a, b in zip(rx, ry, strict=True))
+    vx = sum((a - mx) ** 2 for a in rx)
+    vy = sum((b - my) ** 2 for b in ry)
+    if vx == 0 or vy == 0:
+        return None
+    return cov / (vx * vy) ** 0.5
+
+
+def cohen_kappa(a: Sequence[int], b: Sequence[int]) -> float | None:
+    """Cohen's kappa for two binary raters; None when chance agreement is already total."""
+    if len(a) != len(b):
+        raise ValueError(f"cohen_kappa needs equal lengths ({len(a)} != {len(b)})")
+    if not a:
+        raise ValueError("cohen_kappa needs at least one pair")
+    n = len(a)
+    observed = sum(x == y for x, y in zip(a, b, strict=True)) / n
+    pa, pb = sum(a) / n, sum(b) / n
+    expected = pa * pb + (1 - pa) * (1 - pb)
+    if expected == 1:
+        return None
+    return (observed - expected) / (1 - expected)
+
+
+def wilson_interval(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson score interval for a proportion k/n (95% by default)."""
+    if n <= 0:
+        raise ValueError("wilson_interval needs n > 0")
+    if not 0 <= k <= n:
+        raise ValueError(f"k must be in [0, n], got {k} of {n}")
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / denom
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def _rate(k: int, n: int) -> dict:
+    low, high = wilson_interval(k, n)
+    return {"rate": round(k / n, 4), "count": k, "of": n, "ci": [round(low, 4), round(high, 4)]}
+
+
+def calibration(per_answer: Sequence[Mapping[str, Any]], threshold: float | None = None) -> dict:
+    """How well a judge's verdicts match human labels, from per-answer result rows.
+
+    The judge passes an answer when every claim's support is at or above
+    ``threshold``. With ``threshold=None`` the rows' own ``faithfulness`` is used,
+    so the verdict is the one the run made; with a number, the verdict is
+    recomputed from each claim's stored support, so a saved result can be
+    checked at another threshold without running the judge again.
+
+    Returns Cohen's kappa between the judge's pass/fail and the labels,
+    Spearman's correlation between the answer's faithfulness score and the
+    labels, the false-pass rate (unfaithful answers the judge passed, over all
+    unfaithful answers) and the false-fail rate (faithful answers it failed, over
+    all faithful answers), each rate with a Wilson 95% interval.
+    """
+    if threshold is not None and not 0.0 <= threshold <= 1.0:
+        raise ValueError(f"threshold must be in [0, 1], got {threshold}")
+    rows = [r for r in per_answer if r.get("label") is not None and r.get("claims")]
+    labels = [int(r["label"]) for r in rows]
+    if set(labels) != {0, 1}:
+        raise ValueError("calibration needs at least one faithful and one unfaithful label")
+    if threshold is None:
+        scores = [float(r["faithfulness"]) for r in rows]
+    else:
+        scores = [
+            sum(c["support"] >= threshold for c in r["claims"]) / len(r["claims"]) for r in rows
+        ]
+    passed = [int(s == 1.0) for s in scores]
+    unfaithful = [p for p, y in zip(passed, labels, strict=True) if y == 0]
+    faithful = [p for p, y in zip(passed, labels, strict=True) if y == 1]
+    kappa = cohen_kappa(passed, labels)
+    rho = spearman(scores, labels)
+    return {
+        "labelled": len(rows),
+        "faithful": len(faithful),
+        "kappa": None if kappa is None else round(kappa, 4),
+        "spearman": None if rho is None else round(rho, 4),
+        "false_pass": _rate(sum(unfaithful), len(unfaithful)),
+        "false_fail": _rate(len(faithful) - sum(faithful), len(faithful)),
+    }
+
+
 @dataclass
 class FaithfulnessResult:
     name: str
@@ -240,6 +349,8 @@ def summarize(
                 4,
             ),
         }
+        cal = calibration(labelled)
+        agreement |= {k: cal[k] for k in ("kappa", "spearman", "false_pass", "false_fail")}
 
     return summary, agreement
 

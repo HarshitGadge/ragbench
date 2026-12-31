@@ -1090,6 +1090,30 @@
     "auc_mean_support": 0.7009,
     "accuracy_all_supported": 0.4571
    },
+   "calibration": {
+    "labelled": 875,
+    "faithful": 715,
+    "kappa": 0.1161,
+    "spearman": 0.2654,
+    "false_pass": {
+     "rate": 0.125,
+     "count": 20,
+     "of": 160,
+     "ci": [
+      0.0824,
+      0.1852
+     ]
+    },
+    "false_fail": {
+     "rate": 0.6364,
+     "count": 455,
+     "of": 715,
+     "ci": [
+      0.6005,
+      0.6708
+     ]
+    }
+   },
    "source": {
     "ragbench": "1.1.1",
     "git_sha": "36bd0a2cfeb3ff29eca715d06dea05ab7e0cdfc4",
@@ -1120,6 +1144,30 @@
     "auc_faithfulness": 0.7354,
     "auc_mean_support": 0.7133,
     "accuracy_all_supported": 0.4663
+   },
+   "calibration": {
+    "labelled": 875,
+    "faithful": 715,
+    "kappa": 0.153,
+    "spearman": 0.3195,
+    "false_pass": {
+     "rate": 0.0312,
+     "count": 5,
+     "of": 160,
+     "ci": [
+      0.0134,
+      0.0711
+     ]
+    },
+    "false_fail": {
+     "rate": 0.6462,
+     "count": 462,
+     "of": 715,
+     "ci": [
+      0.6104,
+      0.6803
+     ]
+    }
    },
    "source": {
     "ragbench": "1.1.1",

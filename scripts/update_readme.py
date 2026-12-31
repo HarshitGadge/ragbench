@@ -15,6 +15,7 @@ import json
 import sys
 from pathlib import Path
 
+from ragbench.faithfulness import calibration
 from ragbench.report import markdown_table
 from ragbench.runner import RunResult
 
@@ -109,7 +110,40 @@ def render_faithfulness(results_dir: Path) -> str:
         "one; accuracy calls an answer faithful when every claim is supported; both against "
         f"the human labels.{base_note} {_source([r['meta'] for _, r in runs])}.\n"
     )
+    lines.extend(_calibration_table(runs))
     return "\n".join(lines)
+
+
+def _rate(r: dict) -> str:
+    return f"{r['rate']:.3f} ({r['ci'][0]:.3f} to {r['ci'][1]:.3f}), {r['count']} of {r['of']}"
+
+
+def _calibration_table(runs: list[tuple[str, dict]]) -> list[str]:
+    """Kappa, Spearman and false-pass/false-fail rates, computed from each file's answers."""
+    rows = []
+    for dataset, r in runs:
+        if not r.get("agreement"):
+            continue
+        c = calibration(r["answers"])
+        kappa = "n/a" if c["kappa"] is None else f"{c['kappa']:.3f}"
+        rho = "n/a" if c["spearman"] is None else f"{c['spearman']:.3f}"
+        rows.append(
+            f"| {dataset} | {r['name']} | {kappa} | {rho} | "
+            f"{_rate(c['false_pass'])} | {_rate(c['false_fail'])} |"
+        )
+    if not rows:
+        return []
+    return [
+        "| Answers | Judge | Kappa | Spearman | False-pass rate | False-fail rate |",
+        "|---|---|---|---|---|---|",
+        *rows,
+        "\nCalibrated against the same human labels, with the run's pass/fail verdict (every "
+        "claim supported). Kappa is Cohen's kappa between that verdict and the labels (0 is "
+        "chance agreement, 1 is perfect); Spearman is the rank correlation between the "
+        "answer's faithfulness score and the labels. The false-pass rate is the share of "
+        "unfaithful answers the judge passed, the false-fail rate the share of faithful answers "
+        "it failed, each with a Wilson 95% interval. Recompute with `ragbench calibrate`.\n",
+    ]
 
 
 def render_regressions(results_dir: Path) -> str:

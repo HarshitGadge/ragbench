@@ -1,4 +1,4 @@
-"""``ragbench`` command line: download, info, run, compare, gate, regress, report, faithfulness."""
+"""``ragbench`` command line: run, compare, gate, regress, report, faithfulness, calibrate."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from ragbench.datasets import load_beir
 from ragbench.download import KNOWN, download
 from ragbench.faithfulness import (
     FaithfulnessResult,
+    calibration,
     load_answers,
     load_judge,
     merge_results,
@@ -247,6 +248,40 @@ def _print_faithfulness(result: FaithfulnessResult) -> None:
             f"accuracy {a['accuracy_all_supported']:.4f} calling an answer faithful when every "
             "claim is supported"
         )
+        if "kappa" in a:
+            _print_calibration(a)
+
+
+def _fmt(value: float | None) -> str:
+    return "n/a" if value is None else f"{value:.4f}"
+
+
+def _print_calibration(c: dict) -> None:
+    fp, ff = c["false_pass"], c["false_fail"]
+    print(
+        f"calibration: kappa {_fmt(c['kappa'])}, Spearman {_fmt(c['spearman'])}, "
+        f"false-pass rate {fp['rate']:.4f} ({fp['count']} of {fp['of']} unfaithful answers "
+        f"passed, 95% CI {fp['ci'][0]:.4f} to {fp['ci'][1]:.4f}), "
+        f"false-fail rate {ff['rate']:.4f} ({ff['count']} of {ff['of']} faithful answers "
+        f"failed, 95% CI {ff['ci'][0]:.4f} to {ff['ci'][1]:.4f})"
+    )
+
+
+def _cmd_calibrate(args: argparse.Namespace) -> int:
+    rows = []
+    for path in args.results:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("answers"), list):
+            raise ValueError(f"{path} is not a `ragbench faithfulness` result file")
+        threshold = data.get("threshold") if args.threshold is None else args.threshold
+        c = calibration(data["answers"], threshold=args.threshold)
+        print(f"{path}: judge {data.get('name')}, claim threshold {threshold}")
+        _print_calibration(c)
+        rows.append({"file": str(path), "name": data.get("name"), "threshold": threshold} | c)
+    if args.out:
+        Path(args.out).write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {args.out}", file=sys.stderr)
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -408,6 +443,24 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rounds", type=int, default=2000, help="bootstrap resamples")
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(func=_cmd_faithfulness_merge)
+
+    p = sub.add_parser(
+        "calibrate",
+        help="check a faithfulness judge's verdicts against human labels",
+        description="From saved faithfulness results with human labels, report Cohen's kappa "
+        "and Spearman's correlation with the labels, and the false-pass and false-fail rates "
+        "with Wilson 95%% intervals. --threshold recomputes the verdicts from each claim's "
+        "stored support, so no judge is run again.",
+    )
+    p.add_argument("results", nargs="+", type=Path, help="files written by `faithfulness`")
+    p.add_argument(
+        "--threshold",
+        type=float,
+        default=None,
+        help="claim support needed to pass (default: the threshold each run used)",
+    )
+    p.add_argument("--out", default=None, help="write the numbers to this JSON file")
+    p.set_defaults(func=_cmd_calibrate)
 
     p = sub.add_parser("report", help="Markdown table of result files")
     p.add_argument("results", nargs="+", type=Path)

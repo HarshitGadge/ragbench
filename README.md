@@ -339,6 +339,21 @@ how well the judge agrees with the labels: ROC AUC, and accuracy when an answer 
 as faithful only if every claim is supported. Check a judge this way before trusting
 its scores.
 
+The run also calibrates the judge against the labels, the way you would check an LLM
+judge against expert reviewers: Cohen's kappa between its pass/fail verdict and the
+labels, Spearman's rank correlation between its scores and the labels, and the
+false-pass rate (unfaithful answers it passed) and false-fail rate (faithful answers it
+failed), each with a Wilson 95% interval. A false pass is the costly mistake in a
+quality gate, and a small labelled set leaves a wide interval on it, so read the upper
+bound, not only the rate. `ragbench calibrate` recomputes these numbers from saved
+result files, and with `--threshold` it re-judges each claim from its stored support,
+so you can see what a stricter or looser threshold would do without running the judge
+again:
+
+```bash
+ragbench calibrate results/faithfulness/ragtruth-qa/token-overlap.json --threshold 0.7
+```
+
 The default judge, `ragbench.judges:TokenOverlap`, needs nothing installed. It is a
 lexical baseline: a claim counts as supported when its content words appear in one
 context. It cannot see paraphrase ("the CFPB" for "the Bureau") and only partly sees
@@ -376,6 +391,13 @@ shards, and commits both judges' results to
 | ragtruth-qa (875) | token-overlap | 0.691 (0.672 to 0.712) | 0.735 | 0.466 |
 
 Faithfulness is the mean share of supported claims per answer, with a 95% bootstrap interval. AUC is the chance a faithful answer outscores an unfaithful one; accuracy calls an answer faithful when every claim is supported; both against the human labels. In ragtruth-qa, 715 of 875 answers are labelled faithful, so calling every answer faithful scores 0.817 accuracy. ragbench 1.1.1, commit 36bd0a2, workflow run [46068806383](https://github.com/HarshitGadge/ragbench/actions/runs/46068806383).
+
+| Answers | Judge | Kappa | Spearman | False-pass rate | False-fail rate |
+|---|---|---|---|---|---|
+| ragtruth-qa | nli-deberta-v3-base | 0.116 | 0.265 | 0.125 (0.082 to 0.185), 20 of 160 | 0.636 (0.601 to 0.671), 455 of 715 |
+| ragtruth-qa | token-overlap | 0.153 | 0.320 | 0.031 (0.013 to 0.071), 5 of 160 | 0.646 (0.610 to 0.680), 462 of 715 |
+
+Calibrated against the same human labels, with the run's pass/fail verdict (every claim supported). Kappa is Cohen's kappa between that verdict and the labels (0 is chance agreement, 1 is perfect); Spearman is the rank correlation between the answer's faithfulness score and the labels. The false-pass rate is the share of unfaithful answers the judge passed, the false-fail rate the share of faithful answers it failed, each with a Wilson 95% interval. Recompute with `ragbench calibrate`.
 <!-- faithfulness:end -->
 
 ## Make a results table

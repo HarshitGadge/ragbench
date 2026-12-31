@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Judge calibration against human labels: faithfulness runs with labels now report
+  Cohen's kappa between the judge's pass/fail and the labels, Spearman's rank
+  correlation, and the false-pass and false-fail rates with Wilson 95% intervals.
+  `ragbench calibrate` recomputes them from saved result files, and `--threshold`
+  re-judges each claim from its stored support without running the judge again. The
+  README and `leaderboard.json` show both judges' calibration on ragtruth-qa.
 - `ragbench regress`: given runs oldest first, lists every question that passed in an
   earlier run and fails in the latest, with the last run it passed in and its score in
   each run, and counts what each change broke and fixed. Reads retrieval and
