@@ -443,7 +443,34 @@ prints the evidence for each one. The Audit workflow runs the checks on every ch
 them and to the reviews.
 
 <!-- audit:start -->
-No audit yet. Run the Audit workflow.
+| Test set | Items | Flagged | Upheld on review | Serious flaw |
+|---|---|---|---|---|
+| arguana | 1406 | 223 | 223 | 223 (15.9%) |
+| nfcorpus | 323 | 112 | 112 | 112 (34.7%) |
+| ragtruth-qa | 875 | 5 | 5 | 4 (0.5%) |
+| scifact | 300 | 0 | 0 | 0 (0.0%) |
+
+An item is a query (BEIR) or a labelled answer (RAGTruth). A serious flaw is upheld on review and rated Critical or High under Verifier²'s fixed rules.
+
+- arguana, duplicate-query: 2 flagged, 0 upheld, 2 rejected
+- arguana, missing-relevant-doc: 5 flagged, 5 upheld, 0 rejected
+- arguana, query-in-corpus: 108 flagged, 108 upheld, 0 rejected
+- arguana, unjudged-copy: 218 flagged, 218 upheld, 0 rejected
+- nfcorpus, unjudged-copy: 112 flagged, 112 upheld, 0 rejected
+- ragtruth-qa, faithful-label-unstated-number: 4 flagged, 4 upheld, 0 rejected
+- ragtruth-qa, unfaithful-label-verbatim-span: 1 flagged, 1 upheld, 0 rejected
+
+From the audit files in results/audit/; ragbench 1.1.1, commit 9f2904f, workflow run [53335232992](https://github.com/HarshitGadge/ragbench/actions/runs/53335232992).
+
+With the 4 label corrections in audit/corrections/ragtruth-qa.json, the judges' calibration changes as follows (recomputed from the stored per-answer scores; no judge is run again):
+
+| Answers | Judge | Kappa | False passes | False fails |
+|---|---|---|---|---|
+| ragtruth-qa | minicheck-flan-t5-large | 0.218 to 0.225 | 8/160 to 8/164 | 382/715 to 378/711 |
+| ragtruth-qa | nli-deberta-v3-base | 0.114 to 0.119 | 21/160 to 21/164 | 454/715 to 450/711 |
+| ragtruth-qa | token-overlap | 0.153 to 0.154 | 5/160 to 6/164 | 462/715 to 459/711 |
+
+Recompute with `ragbench calibrate <result file> --corrections <file>`.
 <!-- audit:end -->
 
 The checks and the reviews have one author (Claude, the AI assistant that wrote this
