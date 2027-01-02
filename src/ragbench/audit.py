@@ -10,8 +10,9 @@ records a verdict in ``results/audit/reviews.json``; only upheld flaws count.
 
 Flaw classes used here (the paper's codes):
 
-* B1b statement contradicts itself: the same query text has different relevant documents,
-  or the same answer to the same question has different labels.
+* B1b statement contradicts itself: the same query text has different relevant documents
+  (compared by text, so identical copies count as the same document), or the same answer
+  to the same question has different labels.
 * B1d task cannot be completed: a relevant document is missing from the corpus, or the
   query or relevant document is empty.
 * B3b only one form of a correct answer is accepted: a relevant document has an identical
@@ -95,7 +96,12 @@ def audit_beir(dataset: Dataset, ignore_identical_ids: bool = True) -> list[Find
             if doc.title and doc.body.strip():
                 # A query may repeat only the body of a document.
                 by_text[_norm(doc.body)].append(doc_id)
-    twins = {d: sorted(set(ids) - {d}) for ids in by_text.values() for d in ids if len(ids) > 1}
+    twins: dict[str, set[str]] = defaultdict(set)
+    for ids in by_text.values():
+        for d in ids:
+            twins[d] |= set(ids) - {d}
+    # One name per group of identical documents: the smallest id among it and its copies.
+    canonical = {d: min({d} | copies) for d, copies in twins.items()}
 
     for qid, judged in dataset.qrels.items():
         query = dataset.queries.get(qid, "")
@@ -141,7 +147,7 @@ def audit_beir(dataset: Dataset, ignore_identical_ids: bool = True) -> list[Find
                 )
             )
         unjudged = {
-            d: [t for t in twins.get(d, []) if t not in judged and t != qid]
+            d: sorted(t for t in twins.get(d, ()) if t not in judged and t != qid)
             for d in sorted(judged)
             if d in dataset.corpus
         }
@@ -185,7 +191,9 @@ def audit_beir(dataset: Dataset, ignore_identical_ids: bool = True) -> list[Find
     for qids in by_query.values():
         if len(qids) < 2:
             continue
-        judged_sets = {tuple(sorted(dataset.qrels[q])) for q in qids}
+        # Compare what the judged documents say, not their ids: two ids whose relevant
+        # documents are identical copies ask for the same thing (unjudged-copy covers that).
+        judged_sets = {frozenset(canonical.get(d, d) for d in dataset.qrels[q]) for q in qids}
         if len(judged_sets) > 1:
             for qid in sorted(qids):
                 findings.append(

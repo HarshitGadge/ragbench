@@ -291,3 +291,15 @@ def test_cli_calibrate_with_corrections(tmp_path, capsys):
     (row,) = json.loads(out.read_text())
     assert row["faithful"] == 1 and row["false_fail"]["count"] == 0
     assert "labels corrected by" in capsys.readouterr().out
+
+
+def test_duplicate_queries_whose_relevant_documents_are_copies_are_not_contradictions():
+    ds = _dataset(
+        {"d1": "the counter", "d2": "the counter", "d3": "other"},
+        {"q1": "claim", "q2": "claim"},
+        {"q1": {"d1": 1}, "q2": {"d2": 1}},
+    )
+    assert _checks(audit.audit_beir(ds)) == [
+        ("q1", "unjudged-copy", "B3b"),
+        ("q2", "unjudged-copy", "B3b"),
+    ]
