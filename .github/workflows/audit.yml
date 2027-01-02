@@ -1,0 +1,58 @@
+name: Audit
+
+# Audits RAGBench's test sets for grading flaws with the flaw classes and severity
+# rules of Verifier² (arXiv 2612.50941): scifact, nfcorpus and arguana (BEIR test
+# splits) and ragtruth-qa (RAGTruth's human faithfulness labels). The files under
+# results/audit/ are this workflow's artifact, unedited; the review sheet in the
+# artifact shows every flagged item's texts for a person to check.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/audit.yml"
+      - "src/ragbench/audit.py"
+      - "audit/**"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[hf]'
+      - name: Audit the BEIR test sets
+        run: |
+          mkdir -p sheets
+          for d in scifact nfcorpus arguana; do
+            ragbench download "$d" --dest data
+            ragbench audit --data "data/$d" --reviews audit/reviews.json --show 0 \
+              --out "results/audit/$d/audit.json"
+            python scripts/audit_sheet.py "results/audit/$d/audit.json" --data "data/$d" \
+              > "sheets/$d.md"
+          done
+      - name: Audit RAGTruth's labels
+        run: |
+          ragbench download ragtruth-qa --dest data
+          ragbench audit --answers data/ragtruth-qa/answers.jsonl \
+            --spans data/ragtruth-raw/response.jsonl --reviews audit/reviews.json --show 0 \
+            --out results/audit/ragtruth-qa/audit.json
+          python scripts/audit_sheet.py results/audit/ragtruth-qa/audit.json \
+            --answers data/ragtruth-qa/answers.jsonl > sheets/ragtruth-qa.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit
+          path: |
+            results/audit
+            sheets
+      - name: Print the results archive
+        run: |
+          tar czf /tmp/audit.tgz results/audit sheets
+          sha256sum /tmp/audit.tgz
+          base64 -w0 /tmp/audit.tgz

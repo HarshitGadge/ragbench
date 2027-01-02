@@ -1,0 +1,23 @@
+{
+  "faithful-label-unstated-number:ragtruth-12704:aaab1f66": {
+    "verdict": "upheld",
+    "note": "Answer says roast 30-45 minutes and place cloves cut side down. Passage 1 says up to 45 minutes or even an hour; passage 3 says cut side up. Neither 30 nor cut side down is in the passages, so the answer is not faithful."
+  },
+  "faithful-label-unstated-number:ragtruth-13466:5d09652b": {
+    "verdict": "upheld",
+    "note": "Answer converts the January 43 degrees Fahrenheit to 4 degrees Celsius. The passages give only Fahrenheit, and 43 F is about 6 C, so the 4 C is neither stated nor a correct conversion."
+  },
+  "faithful-label-unstated-number:ragtruth-14054:8c5ed947": {
+    "verdict": "upheld",
+    "note": "Answer says the pork is done at 145 F. Passage 3 says 150 F, and no passage gives 145 F, so the answer contradicts its source."
+  },
+  "faithful-label-unstated-number:ragtruth-14355:482e13ba": {
+    "verdict": "upheld",
+    "note": "Answer says passage 3's method takes about 30 minutes total. Passage 3 gives only about 15 minutes of boiling and no total time, so the 30 minutes is not in the passages."
+  },
+  "unfaithful-label-verbatim-span:ragtruth-13366:44ec5531": {
+    "verdict": "upheld",
+    "flaw": "B1a",
+    "note": "The marked span says red wine can leave stains if left overnight (passage 3). Passage 2 says exactly that; annotators marked it because it cites passage 3. The claim is supported and only the citation is wrong. Under a content-only reading the answer is faithful, under a citation reading it is not, so this is two readings of the label (B1a, medium), not a wrong label. Label left as is."
+  }
+}
