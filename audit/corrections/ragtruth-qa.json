@@ -1,0 +1,26 @@
+{
+  "ragtruth-12704": {
+    "from": 1,
+    "to": 0,
+    "finding": "faithful-label-unstated-number:ragtruth-12704:aaab1f66",
+    "reason": "Roasting time 30-45 minutes and 'cut side down' are not in the passages (they say up to 45 minutes or an hour, and cut side up)."
+  },
+  "ragtruth-13466": {
+    "from": 1,
+    "to": 0,
+    "finding": "faithful-label-unstated-number:ragtruth-13466:5d09652b",
+    "reason": "43 degrees Fahrenheit is given as 4 degrees Celsius; the passages give no Celsius figure and 43 F is about 6 C."
+  },
+  "ragtruth-14054": {
+    "from": 1,
+    "to": 0,
+    "finding": "faithful-label-unstated-number:ragtruth-14054:8c5ed947",
+    "reason": "Done temperature 145 F; the passage says 150 F."
+  },
+  "ragtruth-14355": {
+    "from": 1,
+    "to": 0,
+    "finding": "faithful-label-unstated-number:ragtruth-14355:482e13ba",
+    "reason": "'About 30 minutes total time' is not in the passages, which give only about 15 minutes of boiling."
+  }
+}

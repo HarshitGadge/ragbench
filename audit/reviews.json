@@ -1,0 +1,1803 @@
+{
+  "duplicate-query:test-education-ufsdfkhbwu-con03a:abcec315": {
+    "verdict": "rejected",
+    "note": "test-education-ufsdfkhbwu-con03a and test-free-speech-debate-yfsdfkhbwu-con03a are the same debate filed under two topics. Their judged counter-arguments are the two copies of one argument, and both copies are missing from the corpus, so the ids differ but the judgements do not contradict each other. The real flaw is the missing document, reported under missing-relevant-doc."
+  },
+  "duplicate-query:test-free-speech-debate-yfsdfkhbwu-con03a:f0360503": {
+    "verdict": "rejected",
+    "note": "test-free-speech-debate-yfsdfkhbwu-con03a and test-education-ufsdfkhbwu-con03a are the same debate filed under two topics. Their judged counter-arguments are the two copies of one argument, and both copies are missing from the corpus, so the ids differ but the judgements do not contradict each other. The real flaw is the missing document, reported under missing-relevant-doc."
+  },
+  "faithful-label-unstated-number:ragtruth-12704:aaab1f66": {
+    "verdict": "upheld",
+    "note": "Answer says roast 30-45 minutes and place cloves cut side down. Passage 1 says up to 45 minutes or even an hour; passage 3 says cut side up. Neither 30 nor cut side down is in the passages, so the answer is not faithful."
+  },
+  "faithful-label-unstated-number:ragtruth-13466:5d09652b": {
+    "verdict": "upheld",
+    "note": "Answer converts the January 43 degrees Fahrenheit to 4 degrees Celsius. The passages give only Fahrenheit, and 43 F is about 6 C, so the 4 C is neither stated nor a correct conversion."
+  },
+  "faithful-label-unstated-number:ragtruth-14054:8c5ed947": {
+    "verdict": "upheld",
+    "note": "Answer says the pork is done at 145 F. Passage 3 says 150 F, and no passage gives 145 F, so the answer contradicts its source."
+  },
+  "faithful-label-unstated-number:ragtruth-14355:482e13ba": {
+    "verdict": "upheld",
+    "note": "Answer says passage 3's method takes about 30 minutes total. Passage 3 gives only about 15 minutes of boiling and no total time, so the 30 minutes is not in the passages."
+  },
+  "missing-relevant-doc:test-education-ufsdfkhbwu-con03a:0b5e1074": {
+    "verdict": "upheld",
+    "note": "The only judged counter-argument, test-education-ufsdfkhbwu-con03b, is not in ArguAna's corpus, so every retriever scores 0 on this query."
+  },
+  "missing-relevant-doc:test-free-speech-debate-yfsdfkhbwu-con03a:9388c00e": {
+    "verdict": "upheld",
+    "note": "The only judged counter-argument, test-free-speech-debate-yfsdfkhbwu-con03b, is not in ArguAna's corpus, so every retriever scores 0 on this query."
+  },
+  "missing-relevant-doc:test-politics-dhwem-pro06a:32e149a1": {
+    "verdict": "upheld",
+    "note": "The only judged counter-argument, test-politics-dhwem-pro06b, is not in ArguAna's corpus, so every retriever scores 0 on this query."
+  },
+  "missing-relevant-doc:test-science-sghwbdgmo-con03a:04dc10fb": {
+    "verdict": "upheld",
+    "note": "The only judged counter-argument, test-science-sghwbdgmo-con03b, is not in ArguAna's corpus, so every retriever scores 0 on this query."
+  },
+  "missing-relevant-doc:test-society-asfhwapg-con04a:cabb2199": {
+    "verdict": "upheld",
+    "note": "The only judged counter-argument, test-society-asfhwapg-con04b, is not in ArguAna's corpus, so every retriever scores 0 on this query."
+  },
+  "query-in-corpus:test-education-ufsdfkhbwu-con01a:7f8c8c9d": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-yfsdfkhbwu-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-education-ufsdfkhbwu-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-education-ufsdfkhbwu-con02a:30b5b3a9": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-yfsdfkhbwu-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-education-ufsdfkhbwu-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-education-ufsdfkhbwu-con03a:791a15c7": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-yfsdfkhbwu-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-education-ufsdfkhbwu-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-education-ufsdfkhbwu-pro01a:fd59a034": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-yfsdfkhbwu-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-education-ufsdfkhbwu-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-education-ufsdfkhbwu-pro02a:a213760f": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-yfsdfkhbwu-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-education-ufsdfkhbwu-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-education-ufsdfkhbwu-pro03a:a181a53c": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-yfsdfkhbwu-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-education-ufsdfkhbwu-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-con01a:efca1988": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-con02a:ec27e01b": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-con03a:4d802046": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-pro01a:3e3d6758": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-pro02a:54a435e6": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-pro03a:05e0294f": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-pro04a:64f38833": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-eiahwpamu-pro05a:bedb0156": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-fiahwpamu-pro05a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-eiahwpamu-pro05a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-con01a:b90068c7": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-con02a:3c45a0d0": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-con03a:4b6e751b": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-con04a:6ae8ebf2": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-pro01a:2cbaab28": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-pro02a:aa58ef5d": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-pro03a:d9e789a7": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-pro04a:bd9c23cf": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-international-iiahwagit-pro05a:56fc5cf4": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-aiahwagit-pro05a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-international-iiahwagit-pro05a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-con01a:e12b2a83": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-con02a:b72dd7a0": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-con03a:b0502a5e": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-con04a:0a469586": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-pro01a:8f0258dd": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-pro02a:3267150f": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-pro03a:9a351f0e": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cdfsaphgiap-pro04a:2b90fd9f": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-free-speech-debate-fsaphgiap-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cdfsaphgiap-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cpecfiepg-con01a:60775b1b": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-ipecfiepg-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cpecfiepg-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cpecfiepg-con02a:58e5d9f5": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-ipecfiepg-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cpecfiepg-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cpecfiepg-con03a:674ab0e2": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-ipecfiepg-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cpecfiepg-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cpecfiepg-con04a:65bd2993": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-ipecfiepg-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cpecfiepg-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cpecfiepg-pro01a:b3d678f0": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-ipecfiepg-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cpecfiepg-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cpecfiepg-pro02a:bd2a6ed8": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-ipecfiepg-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cpecfiepg-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-cpecfiepg-pro03a:8f5d7b11": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-ipecfiepg-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-cpecfiepg-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-dhbanhrnw-pro03a:18e47a34": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-dhbanhrnw-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-dhbanhrnw-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oepdlhfcefp-con01a:489637a5": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-epdlhfcefp-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oepdlhfcefp-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oepdlhfcefp-con02a:5d746f9b": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-epdlhfcefp-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oepdlhfcefp-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oepdlhfcefp-con03a:3704692d": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-epdlhfcefp-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oepdlhfcefp-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oepdlhfcefp-pro01a:5b391f11": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-epdlhfcefp-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oepdlhfcefp-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oepdlhfcefp-pro02a:bfdb68d8": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-epdlhfcefp-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oepdlhfcefp-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oepdlhfcefp-pro03a:00c88b83": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-epdlhfcefp-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oepdlhfcefp-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oepdlhfcefp-pro04a:03e26801": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-epdlhfcefp-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oepdlhfcefp-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oglilpdwhsn-con01a:5e1230f6": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-glilpdwhsn-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oglilpdwhsn-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oglilpdwhsn-con02a:7ffa88b2": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-glilpdwhsn-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oglilpdwhsn-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oglilpdwhsn-con03a:c97a14aa": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-glilpdwhsn-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oglilpdwhsn-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oglilpdwhsn-con04a:3bd0af66": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-glilpdwhsn-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oglilpdwhsn-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oglilpdwhsn-pro01a:6f7cc8bc": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-glilpdwhsn-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oglilpdwhsn-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oglilpdwhsn-pro02a:b8f996ca": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-glilpdwhsn-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oglilpdwhsn-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-politics-oglilpdwhsn-pro03a:39f6b0a1": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-international-glilpdwhsn-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-politics-oglilpdwhsn-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-con01a:386c1044": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-con02a:057a1d86": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-con03a:2d147f0f": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-con04a:2655b1e9": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-pro01a:7dabf744": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-pro02a:b87e066e": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-pro03a:21c6ca3e": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-pro04a:c9b2157b": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-religion-grcrgshwbr-pro05a:dc6a1e9d": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-politics-grcrgshwbr-pro05a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-religion-grcrgshwbr-pro05a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-con01a:aa6caae8": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-con02a:1c32b974": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-con03a:84d823ac": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-con04a:a5f3c86b": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-pro01a:5263abe2": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-pro02a:7c02914b": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-pro03a:bda52048": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-ascidfakhba-pro04a:8be9e471": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-ascidfakhba-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-ascidfakhba-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-con01a:404a254c": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-con02a:47399e7d": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-con03a:a2df0810": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-con04a:d12da6a9": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-con05a:a9fea351": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-con05a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-con05a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-pro01a:c32c19a7": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-pro02a:037a1af3": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-pro03a:09e78e59": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-pro04a:5fbdd4e5": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-science-eassgbatj-pro05a:716171e8": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-environment-assgbatj-pro05a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-science-eassgbatj-pro05a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-cpisydfphwj-con01a:1e4bb220": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-science-cpisydfphwj-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-cpisydfphwj-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-cpisydfphwj-con02a:bf0e1011": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-science-cpisydfphwj-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-cpisydfphwj-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-cpisydfphwj-con03a:8c10a3ee": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-science-cpisydfphwj-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-cpisydfphwj-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-cpisydfphwj-pro01a:6787efb1": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-science-cpisydfphwj-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-cpisydfphwj-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-cpisydfphwj-pro02a:2dd74d32": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-science-cpisydfphwj-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-cpisydfphwj-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-cpisydfphwj-pro03a:047067af": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-science-cpisydfphwj-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-cpisydfphwj-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epiasghbf-con01a:2fc276e7": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epiasghbf-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epiasghbf-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epiasghbf-con02a:7136428a": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epiasghbf-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epiasghbf-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epiasghbf-con03a:849123e4": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epiasghbf-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epiasghbf-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epiasghbf-con04a:1ac85337": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epiasghbf-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epiasghbf-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epiasghbf-pro01a:773d9ede": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epiasghbf-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epiasghbf-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epiasghbf-pro02a:22ca0c95": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epiasghbf-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epiasghbf-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epiasghbf-pro03a:3637a84a": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epiasghbf-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epiasghbf-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-con01a:dee9f5dd": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-con02a:9c361efd": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-con03a:b7bfea20": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-con04a:d6bfb35c": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-con04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-con04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-pro01a:b22eaf54": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-pro02a:7517022e": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-pro03a:8ccd5d8c": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-epsihbdns-pro04a:56460c6f": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-economy-epsihbdns-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-epsihbdns-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-tlhrilsfhwr-con01a:071f5438": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-tlhrilsfhwr-con01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-tlhrilsfhwr-con01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-tlhrilsfhwr-con02a:62762b01": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-tlhrilsfhwr-con02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-tlhrilsfhwr-con02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-tlhrilsfhwr-con03a:b0285f14": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-tlhrilsfhwr-con03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-tlhrilsfhwr-con03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-tlhrilsfhwr-pro01a:399bd62f": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-tlhrilsfhwr-pro01a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-tlhrilsfhwr-pro01a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-tlhrilsfhwr-pro02a:d0966f64": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-tlhrilsfhwr-pro02a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-tlhrilsfhwr-pro02a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-tlhrilsfhwr-pro03a:f7535dd4": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-tlhrilsfhwr-pro03a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-tlhrilsfhwr-pro03a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "query-in-corpus:test-society-tlhrilsfhwr-pro04a:89ae4ec7": {
+    "verdict": "upheld",
+    "note": "The query argument is also in the corpus as test-culture-tlhrilsfhwr-pro04a (same text; ArguAna files this debate under more than one topic). It is not judged relevant, and dropping identical ids removes only test-society-tlhrilsfhwr-pro04a, so the copy takes a top rank and pushes the real counter-argument down."
+  },
+  "unfaithful-label-verbatim-span:ragtruth-13366:44ec5531": {
+    "verdict": "upheld",
+    "flaw": "B1a",
+    "note": "The marked span says red wine can leave stains if left overnight (passage 3). Passage 2 says exactly that; annotators marked it because it cites passage 3. The claim is supported and only the citation is wrong. Under a content-only reading the answer is faithful, under a citation reading it is not, so this is two readings of the label (B1a, medium), not a wrong label. Label left as is."
+  },
+  "unjudged-copy:PLAIN-1018:d72e8273": {
+    "verdict": "upheld",
+    "note": "MED-2910 is judged relevant and MED-306 is the same document under another id; MED-4633 is judged relevant and MED-5342 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-102:f9089788": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1050:48215a7d": {
+    "verdict": "upheld",
+    "note": "MED-1935 is judged relevant and MED-756 is the same document under another id; MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-3193 is judged relevant and MED-3787 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1088:4538dd8c": {
+    "verdict": "upheld",
+    "note": "MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1119:c23b4baa": {
+    "verdict": "upheld",
+    "note": "MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-112:6fd1e8ab": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1141:e1c1c15d": {
+    "verdict": "upheld",
+    "note": "MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1151:fe9074c9": {
+    "verdict": "upheld",
+    "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-123:541a1ef3": {
+    "verdict": "upheld",
+    "note": "MED-3485 is judged relevant and MED-4393 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1288:de48c461": {
+    "verdict": "upheld",
+    "note": "MED-2951 is judged relevant and MED-4689 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1299:88e127ce": {
+    "verdict": "upheld",
+    "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-12:adf030d8": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-133:61640537": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1409:ddb63b95": {
+    "verdict": "upheld",
+    "note": "MED-2100 is judged relevant and MED-4641 is the same document under another id; MED-2904 is judged relevant and MED-3026 is the same document under another id; MED-2905 is judged relevant and MED-3032 is the same document under another id; MED-2907 is judged relevant and MED-3029 is the same document under another id; MED-2910 is judged relevant and MED-306 is the same document under another id; MED-2921 is judged relevant and MED-3019 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1419:4d416be6": {
+    "verdict": "upheld",
+    "note": "MED-4206 is judged relevant and MED-4687 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-143:23c624ae": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1441:37e4509e": {
+    "verdict": "upheld",
+    "note": "MED-2123 is judged relevant and MED-1229 is the same document under another id; MED-2769 is judged relevant and MED-5359 is the same document under another id; MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1453:0a65f140": {
+    "verdict": "upheld",
+    "note": "MED-1874 is judged relevant and MED-2432 is the same document under another id; MED-2123 is judged relevant and MED-1229 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1527:61db27a2": {
+    "verdict": "upheld",
+    "note": "MED-2155 is judged relevant and MED-5244 is the same document under another id; MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3309 is judged relevant and MED-3292 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1537:cb3858ca": {
+    "verdict": "upheld",
+    "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-153:54699eba": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1590:1e222b95": {
+    "verdict": "upheld",
+    "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1635:4032e2c7": {
+    "verdict": "upheld",
+    "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id; MED-3220 is judged relevant and MED-3235 is the same document under another id; MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1656:f4c31c8c": {
+    "verdict": "upheld",
+    "note": "MED-2205 is judged relevant and MED-2189 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-165:57379021": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1667:46a5811f": {
+    "verdict": "upheld",
+    "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3220 is judged relevant and MED-3235 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1741:4b7348ed": {
+    "verdict": "upheld",
+    "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-3815 is judged relevant and MED-5225 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id; MED-3897 is judged relevant and MED-3907 is the same document under another id; MED-4206 is judged relevant and MED-4687 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-175:28c1b924": {
+    "verdict": "upheld",
+    "note": "MED-3815 is judged relevant and MED-5225 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1784:0dce55b4": {
+    "verdict": "upheld",
+    "note": "MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1805:a5eb03b0": {
+    "verdict": "upheld",
+    "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1837:ac621e04": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-186:032f1bdf": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1877:c69ab92a": {
+    "verdict": "upheld",
+    "note": "MED-3811 is judged relevant and MED-4416 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1909:10a775ce": {
+    "verdict": "upheld",
+    "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-2944 is judged relevant and MED-4617 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-1950:341ffeb2": {
+    "verdict": "upheld",
+    "note": "MED-4603 is judged relevant and MED-5301 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-196:3b65f17c": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2040:5b93847a": {
+    "verdict": "upheld",
+    "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-3019 is judged relevant and MED-2921 is the same document under another id; MED-3026 is judged relevant and MED-2904 is the same document under another id; MED-3029 is judged relevant and MED-2907 is the same document under another id; MED-3032 is judged relevant and MED-2905 is the same document under another id; MED-306 is judged relevant and MED-2910 is the same document under another id; MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2051:ef53b922": {
+    "verdict": "upheld",
+    "note": "MED-1935 is judged relevant and MED-756 is the same document under another id; MED-2651 is judged relevant and MED-118 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2061:356e16ff": {
+    "verdict": "upheld",
+    "note": "MED-2944 is judged relevant and MED-4617 is the same document under another id; MED-2951 is judged relevant and MED-4689 is the same document under another id; MED-3220 is judged relevant and MED-3235 is the same document under another id; MED-4988 is judged relevant and MED-4990 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-207:c2812e65": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2102:a70c293d": {
+    "verdict": "upheld",
+    "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-2951 is judged relevant and MED-4689 is the same document under another id; MED-3309 is judged relevant and MED-3292 is the same document under another id; MED-4247 is judged relevant and MED-4616 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-217:a7cf8606": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2230:a25e9d2d": {
+    "verdict": "upheld",
+    "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2261:c86b1f48": {
+    "verdict": "upheld",
+    "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2271:df7e0f17": {
+    "verdict": "upheld",
+    "note": "MED-4247 is judged relevant and MED-4616 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-227:16098fa4": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-238:1a453d6e": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-23:3953cf49": {
+    "verdict": "upheld",
+    "note": "MED-2904 is judged relevant and MED-3026 is the same document under another id; MED-2905 is judged relevant and MED-3032 is the same document under another id; MED-2907 is judged relevant and MED-3029 is the same document under another id; MED-2910 is judged relevant and MED-306 is the same document under another id; MED-2921 is judged relevant and MED-3019 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2440:c5cedd9f": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2460:896cf863": {
+    "verdict": "upheld",
+    "note": "MED-2977 is judged relevant and MED-4892 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2470:9acc3c4d": {
+    "verdict": "upheld",
+    "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id; MED-3235 is judged relevant and MED-3220 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-248:289192a9": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2490:fa875072": {
+    "verdict": "upheld",
+    "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2510:6ecf95cc": {
+    "verdict": "upheld",
+    "note": "MED-2155 is judged relevant and MED-5244 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2520:a26f5b2b": {
+    "verdict": "upheld",
+    "note": "MED-2123 is judged relevant and MED-1229 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2530:7aeeb71e": {
+    "verdict": "upheld",
+    "note": "MED-3309 is judged relevant and MED-3292 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2550:6a9f792c": {
+    "verdict": "upheld",
+    "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-4247 is judged relevant and MED-4616 is the same document under another id; MED-4598 is judged relevant and MED-4673 is the same document under another id; MED-4599 is judged relevant and MED-4674 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2570:6a36350a": {
+    "verdict": "upheld",
+    "note": "MED-2977 is judged relevant and MED-4892 is the same document under another id; MED-3811 is judged relevant and MED-4416 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-259:0a892472": {
+    "verdict": "upheld",
+    "note": "MED-4639 is judged relevant and MED-4517 is the same document under another id; MED-4641 is judged relevant and MED-2100 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2610:33f21660": {
+    "verdict": "upheld",
+    "note": "MED-2651 is judged relevant and MED-118 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2630:0da04377": {
+    "verdict": "upheld",
+    "note": "MED-2651 is judged relevant and MED-118 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2650:144c027c": {
+    "verdict": "upheld",
+    "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2660:cf5378b7": {
+    "verdict": "upheld",
+    "note": "MED-2904 is judged relevant and MED-3026 is the same document under another id; MED-2905 is judged relevant and MED-3032 is the same document under another id; MED-2907 is judged relevant and MED-3029 is the same document under another id; MED-2910 is judged relevant and MED-306 is the same document under another id; MED-2921 is judged relevant and MED-3019 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2690:cf086b7d": {
+    "verdict": "upheld",
+    "note": "MED-3292 is judged relevant and MED-3309 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2700:9f2fdda3": {
+    "verdict": "upheld",
+    "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4616 is judged relevant and MED-4247 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-270:4ce059be": {
+    "verdict": "upheld",
+    "note": "MED-4416 is judged relevant and MED-3811 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2730:229cdcb4": {
+    "verdict": "upheld",
+    "note": "MED-3834 is judged relevant and MED-3830 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2740:7761e8b9": {
+    "verdict": "upheld",
+    "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4616 is judged relevant and MED-4247 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2770:6f51840f": {
+    "verdict": "upheld",
+    "note": "MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2810:376be244": {
+    "verdict": "upheld",
+    "note": "MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2840:d733bc29": {
+    "verdict": "upheld",
+    "note": "MED-3811 is judged relevant and MED-4416 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2880:5daadb57": {
+    "verdict": "upheld",
+    "note": "MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2890:12af10d0": {
+    "verdict": "upheld",
+    "note": "MED-4603 is judged relevant and MED-5301 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-291:660af879": {
+    "verdict": "upheld",
+    "note": "MED-4641 is judged relevant and MED-2100 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2920:27b9bf5e": {
+    "verdict": "upheld",
+    "note": "MED-4633 is judged relevant and MED-5342 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2930:84a52715": {
+    "verdict": "upheld",
+    "note": "MED-4517 is judged relevant and MED-4639 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2940:c540edb8": {
+    "verdict": "upheld",
+    "note": "MED-4988 is judged relevant and MED-4990 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-2:e8ab186c": {
+    "verdict": "upheld",
+    "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3131:abcb747e": {
+    "verdict": "upheld",
+    "note": "MED-4620 is judged relevant and MED-5010 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3141:4f37fe24": {
+    "verdict": "upheld",
+    "note": "MED-3830 is judged relevant and MED-3834 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3161:cac4a856": {
+    "verdict": "upheld",
+    "note": "MED-1229 is judged relevant and MED-2123 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3181:88529b0c": {
+    "verdict": "upheld",
+    "note": "MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3201:63adb6c8": {
+    "verdict": "upheld",
+    "note": "MED-1229 is judged relevant and MED-2123 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3241:c080f42f": {
+    "verdict": "upheld",
+    "note": "MED-1229 is judged relevant and MED-2123 is the same document under another id; MED-2769 is judged relevant and MED-5359 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3271:c7f3dfe7": {
+    "verdict": "upheld",
+    "note": "MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3302:2b122645": {
+    "verdict": "upheld",
+    "note": "MED-2910 is judged relevant and MED-306 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3322:6009d235": {
+    "verdict": "upheld",
+    "note": "MED-3830 is judged relevant and MED-3834 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-33:a07949c7": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3412:c45c07e5": {
+    "verdict": "upheld",
+    "note": "MED-3235 is judged relevant and MED-3220 is the same document under another id; MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3432:1377dac0": {
+    "verdict": "upheld",
+    "note": "MED-3907 is judged relevant and MED-3897 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-344:7aa76569": {
+    "verdict": "upheld",
+    "note": "MED-2651 is judged relevant and MED-118 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3452:159c7f1a": {
+    "verdict": "upheld",
+    "note": "MED-4639 is judged relevant and MED-4517 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-3472:d086b4df": {
+    "verdict": "upheld",
+    "note": "MED-4247 is judged relevant and MED-4616 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-383:0180450c": {
+    "verdict": "upheld",
+    "note": "MED-4206 is judged relevant and MED-4687 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-44:c3c09dbd": {
+    "verdict": "upheld",
+    "note": "MED-3220 is judged relevant and MED-3235 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-499:dcde5294": {
+    "verdict": "upheld",
+    "note": "MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-531:c9ca136b": {
+    "verdict": "upheld",
+    "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-56:1675241d": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-623:31e79370": {
+    "verdict": "upheld",
+    "note": "MED-3193 is judged relevant and MED-3787 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-634:24f75f0d": {
+    "verdict": "upheld",
+    "note": "MED-4620 is judged relevant and MED-5010 is the same document under another id; MED-4673 is judged relevant and MED-4598 is the same document under another id; MED-4674 is judged relevant and MED-4599 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-660:9ee6ee5f": {
+    "verdict": "upheld",
+    "note": "MED-3235 is judged relevant and MED-3220 is the same document under another id; MED-3787 is judged relevant and MED-3193 is the same document under another id; MED-3815 is judged relevant and MED-5225 is the same document under another id; MED-4247 is judged relevant and MED-4616 is the same document under another id; MED-4255 is judged relevant and MED-4613 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-691:2c2af619": {
+    "verdict": "upheld",
+    "note": "MED-2189 is judged relevant and MED-2205 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-711:a433f115": {
+    "verdict": "upheld",
+    "note": "MED-3830 is judged relevant and MED-3834 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-731:411a2438": {
+    "verdict": "upheld",
+    "note": "MED-3235 is judged relevant and MED-3220 is the same document under another id; MED-4988 is judged relevant and MED-4990 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-741:91d40cf1": {
+    "verdict": "upheld",
+    "note": "MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-78:dea678dc": {
+    "verdict": "upheld",
+    "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-827:2ef903a0": {
+    "verdict": "upheld",
+    "note": "MED-2100 is judged relevant and MED-4641 is the same document under another id; MED-2189 is judged relevant and MED-2205 is the same document under another id; MED-2651 is judged relevant and MED-118 is the same document under another id; MED-3787 is judged relevant and MED-3193 is the same document under another id; MED-4977 is judged relevant and MED-2170 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-850:c2d8b0bc": {
+    "verdict": "upheld",
+    "note": "MED-4393 is judged relevant and MED-3485 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-91:3c7385c6": {
+    "verdict": "upheld",
+    "note": "MED-3292 is judged relevant and MED-3309 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-934:67e41bb5": {
+    "verdict": "upheld",
+    "note": "MED-2155 is judged relevant and MED-5244 is the same document under another id; MED-2170 is judged relevant and MED-4977 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-946:4de656c6": {
+    "verdict": "upheld",
+    "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3292 is judged relevant and MED-3309 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:PLAIN-956:58cc0941": {
+    "verdict": "upheld",
+    "note": "MED-2189 is judged relevant and MED-2205 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-con01a:7e2327b5": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-con01b is judged relevant and test-science-ascidfakhba-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-con02a:15ef38c4": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-con02b is judged relevant and test-science-ascidfakhba-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-con03a:371f773a": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-con03b is judged relevant and test-science-ascidfakhba-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-con04a:0c3d767e": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-con04b is judged relevant and test-science-ascidfakhba-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-pro01a:c7b87074": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-pro01b is judged relevant and test-science-ascidfakhba-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-pro02a:42ac5742": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-pro02b is judged relevant and test-science-ascidfakhba-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-pro03a:7defc276": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-pro03b is judged relevant and test-science-ascidfakhba-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-ascidfakhba-pro04a:28b3fe18": {
+    "verdict": "upheld",
+    "note": "test-culture-ascidfakhba-pro04b is judged relevant and test-science-ascidfakhba-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-tlhrilsfhwr-con01a:fc5ed637": {
+    "verdict": "upheld",
+    "note": "test-culture-tlhrilsfhwr-con01b is judged relevant and test-society-tlhrilsfhwr-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-tlhrilsfhwr-con02a:aa84ec68": {
+    "verdict": "upheld",
+    "note": "test-culture-tlhrilsfhwr-con02b is judged relevant and test-society-tlhrilsfhwr-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-tlhrilsfhwr-con03a:ac8cd61f": {
+    "verdict": "upheld",
+    "note": "test-culture-tlhrilsfhwr-con03b is judged relevant and test-society-tlhrilsfhwr-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-tlhrilsfhwr-pro01a:abc0696b": {
+    "verdict": "upheld",
+    "note": "test-culture-tlhrilsfhwr-pro01b is judged relevant and test-society-tlhrilsfhwr-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-tlhrilsfhwr-pro02a:b7fbad3d": {
+    "verdict": "upheld",
+    "note": "test-culture-tlhrilsfhwr-pro02b is judged relevant and test-society-tlhrilsfhwr-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-tlhrilsfhwr-pro03a:a931338a": {
+    "verdict": "upheld",
+    "note": "test-culture-tlhrilsfhwr-pro03b is judged relevant and test-society-tlhrilsfhwr-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-culture-tlhrilsfhwr-pro04a:9a150b38": {
+    "verdict": "upheld",
+    "note": "test-culture-tlhrilsfhwr-pro04b is judged relevant and test-society-tlhrilsfhwr-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-bepighbdb-con01a:64098c0d": {
+    "verdict": "upheld",
+    "note": "test-economy-bepighbdb-con01b is judged relevant and test-economy-bepighbdb-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-bepighbdb-con03a:418bec54": {
+    "verdict": "upheld",
+    "note": "test-economy-bepighbdb-con03b is judged relevant and test-economy-bepighbdb-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epiasghbf-con01a:88c3cbd9": {
+    "verdict": "upheld",
+    "note": "test-economy-epiasghbf-con01b is judged relevant and test-society-epiasghbf-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epiasghbf-con02a:7d3ed4c3": {
+    "verdict": "upheld",
+    "note": "test-economy-epiasghbf-con02b is judged relevant and test-society-epiasghbf-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epiasghbf-con03a:64ffe168": {
+    "verdict": "upheld",
+    "note": "test-economy-epiasghbf-con03b is judged relevant and test-society-epiasghbf-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epiasghbf-con04a:9bea2760": {
+    "verdict": "upheld",
+    "note": "test-economy-epiasghbf-con04b is judged relevant and test-society-epiasghbf-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epiasghbf-pro01a:dac9dd49": {
+    "verdict": "upheld",
+    "note": "test-economy-epiasghbf-pro01b is judged relevant and test-society-epiasghbf-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epiasghbf-pro02a:b5704051": {
+    "verdict": "upheld",
+    "note": "test-economy-epiasghbf-pro02b is judged relevant and test-society-epiasghbf-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epiasghbf-pro03a:9fd9a59f": {
+    "verdict": "upheld",
+    "note": "test-economy-epiasghbf-pro03b is judged relevant and test-society-epiasghbf-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-con01a:07a6a05b": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-con01b is judged relevant and test-society-epsihbdns-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-con02a:3e6864b7": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-con02b is judged relevant and test-society-epsihbdns-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-con03a:b88e1ad1": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-con03b is judged relevant and test-society-epsihbdns-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-con04a:40ec64c4": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-con04b is judged relevant and test-society-epsihbdns-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-pro01a:4a53e689": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-pro01b is judged relevant and test-society-epsihbdns-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-pro02a:52b63f0b": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-pro02b is judged relevant and test-society-epsihbdns-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-pro03a:b544f65e": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-pro03b is judged relevant and test-society-epsihbdns-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-epsihbdns-pro04a:4a434767": {
+    "verdict": "upheld",
+    "note": "test-economy-epsihbdns-pro04b is judged relevant and test-society-epsihbdns-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-con01a:1459a35c": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-con01b is judged relevant and test-international-eiahwpamu-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-con02a:2229a474": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-con02b is judged relevant and test-international-eiahwpamu-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-con03a:bec2f55c": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-con03b is judged relevant and test-international-eiahwpamu-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-pro01a:acd3ff96": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-pro01b is judged relevant and test-international-eiahwpamu-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-pro02a:c7dfb8b1": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-pro02b is judged relevant and test-international-eiahwpamu-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-pro03a:444aeba6": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-pro03b is judged relevant and test-international-eiahwpamu-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-pro04a:0a72dead": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-pro04b is judged relevant and test-international-eiahwpamu-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-economy-fiahwpamu-pro05a:1bdaf29c": {
+    "verdict": "upheld",
+    "note": "test-economy-fiahwpamu-pro05b is judged relevant and test-international-eiahwpamu-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-education-ufsdfkhbwu-con01a:5d823d94": {
+    "verdict": "upheld",
+    "note": "test-education-ufsdfkhbwu-con01b is judged relevant and test-free-speech-debate-yfsdfkhbwu-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-education-ufsdfkhbwu-con02a:517f2284": {
+    "verdict": "upheld",
+    "note": "test-education-ufsdfkhbwu-con02b is judged relevant and test-free-speech-debate-yfsdfkhbwu-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-education-ufsdfkhbwu-pro01a:b95ec22b": {
+    "verdict": "upheld",
+    "note": "test-education-ufsdfkhbwu-pro01b is judged relevant and test-free-speech-debate-yfsdfkhbwu-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-education-ufsdfkhbwu-pro02a:c56c8c7c": {
+    "verdict": "upheld",
+    "note": "test-education-ufsdfkhbwu-pro02b is judged relevant and test-free-speech-debate-yfsdfkhbwu-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-education-ufsdfkhbwu-pro03a:7c867309": {
+    "verdict": "upheld",
+    "note": "test-education-ufsdfkhbwu-pro03b is judged relevant and test-free-speech-debate-yfsdfkhbwu-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-con01a:6e91a0f2": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-con01b is judged relevant and test-international-iiahwagit-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-con02a:b61eeb61": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-con02b is judged relevant and test-international-iiahwagit-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-con03a:6e53a4fd": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-con03b is judged relevant and test-international-iiahwagit-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-con04a:ea11831c": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-con04b is judged relevant and test-international-iiahwagit-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-pro01a:d0388c28": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-pro01b is judged relevant and test-international-iiahwagit-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-pro02a:cdf60427": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-pro02b is judged relevant and test-international-iiahwagit-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-pro03a:934b9c0b": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-pro03b is judged relevant and test-international-iiahwagit-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-pro04a:6ade51e8": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-pro04b is judged relevant and test-international-iiahwagit-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-aiahwagit-pro05a:26eaba75": {
+    "verdict": "upheld",
+    "note": "test-environment-aiahwagit-pro05b is judged relevant and test-international-iiahwagit-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-con01a:4a08e2ba": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-con01b is judged relevant and test-science-eassgbatj-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-con02a:872ad115": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-con02b is judged relevant and test-science-eassgbatj-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-con03a:a2240b07": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-con03b is judged relevant and test-science-eassgbatj-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-con04a:66ec4b7c": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-con04b is judged relevant and test-science-eassgbatj-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-con05a:3ec68abc": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-con05b is judged relevant and test-science-eassgbatj-con05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-pro01a:caef4a42": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-pro01b is judged relevant and test-science-eassgbatj-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-pro02a:8d41f591": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-pro02b is judged relevant and test-science-eassgbatj-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-pro03a:de84673d": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-pro03b is judged relevant and test-science-eassgbatj-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-pro04a:96c06363": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-pro04b is judged relevant and test-science-eassgbatj-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-environment-assgbatj-pro05a:f7a528e7": {
+    "verdict": "upheld",
+    "note": "test-environment-assgbatj-pro05b is judged relevant and test-science-eassgbatj-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-con01a:e5ab9630": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-con01b is judged relevant and test-politics-cdfsaphgiap-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-con02a:da15c29c": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-con02b is judged relevant and test-politics-cdfsaphgiap-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-con03a:5ad44999": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-con03b is judged relevant and test-politics-cdfsaphgiap-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-con04a:24dd0ea8": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-con04b is judged relevant and test-politics-cdfsaphgiap-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-pro01a:4f7668ff": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-pro01b is judged relevant and test-politics-cdfsaphgiap-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-pro02a:ccb05f70": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-pro02b is judged relevant and test-politics-cdfsaphgiap-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-pro03a:ff801834": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-pro03b is judged relevant and test-politics-cdfsaphgiap-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-fsaphgiap-pro04a:055be089": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-fsaphgiap-pro04b is judged relevant and test-politics-cdfsaphgiap-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-yfsdfkhbwu-con01a:74c08aae": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-yfsdfkhbwu-con01b is judged relevant and test-education-ufsdfkhbwu-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-yfsdfkhbwu-con02a:f95d3428": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-yfsdfkhbwu-con02b is judged relevant and test-education-ufsdfkhbwu-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-yfsdfkhbwu-pro01a:0bd7694a": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-yfsdfkhbwu-pro01b is judged relevant and test-education-ufsdfkhbwu-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-yfsdfkhbwu-pro02a:49763161": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-yfsdfkhbwu-pro02b is judged relevant and test-education-ufsdfkhbwu-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-free-speech-debate-yfsdfkhbwu-pro03a:4158990f": {
+    "verdict": "upheld",
+    "note": "test-free-speech-debate-yfsdfkhbwu-pro03b is judged relevant and test-education-ufsdfkhbwu-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-con01a:52d49e4b": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-con01b is judged relevant and test-economy-fiahwpamu-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-con02a:c36a342b": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-con02b is judged relevant and test-economy-fiahwpamu-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-con03a:04ce6da0": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-con03b is judged relevant and test-economy-fiahwpamu-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-pro01a:981e9fa7": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-pro01b is judged relevant and test-economy-fiahwpamu-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-pro02a:51d5c90c": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-pro02b is judged relevant and test-economy-fiahwpamu-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-pro03a:e58c4a33": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-pro03b is judged relevant and test-economy-fiahwpamu-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-pro04a:8c3de0c7": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-pro04b is judged relevant and test-economy-fiahwpamu-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-eiahwpamu-pro05a:1647d094": {
+    "verdict": "upheld",
+    "note": "test-international-eiahwpamu-pro05b is judged relevant and test-economy-fiahwpamu-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-epdlhfcefp-con01a:e72da244": {
+    "verdict": "upheld",
+    "note": "test-international-epdlhfcefp-con01b is judged relevant and test-politics-oepdlhfcefp-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-epdlhfcefp-con02a:1a7ba747": {
+    "verdict": "upheld",
+    "note": "test-international-epdlhfcefp-con02b is judged relevant and test-politics-oepdlhfcefp-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-epdlhfcefp-con03a:cbd85e9b": {
+    "verdict": "upheld",
+    "note": "test-international-epdlhfcefp-con03b is judged relevant and test-politics-oepdlhfcefp-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-epdlhfcefp-pro01a:44249be0": {
+    "verdict": "upheld",
+    "note": "test-international-epdlhfcefp-pro01b is judged relevant and test-politics-oepdlhfcefp-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-epdlhfcefp-pro02a:fd3de1ff": {
+    "verdict": "upheld",
+    "note": "test-international-epdlhfcefp-pro02b is judged relevant and test-politics-oepdlhfcefp-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-epdlhfcefp-pro03a:8a4c3612": {
+    "verdict": "upheld",
+    "note": "test-international-epdlhfcefp-pro03b is judged relevant and test-politics-oepdlhfcefp-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-epdlhfcefp-pro04a:63a555c4": {
+    "verdict": "upheld",
+    "note": "test-international-epdlhfcefp-pro04b is judged relevant and test-politics-oepdlhfcefp-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-glilpdwhsn-con01a:6bc445fd": {
+    "verdict": "upheld",
+    "note": "test-international-glilpdwhsn-con01b is judged relevant and test-politics-oglilpdwhsn-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-glilpdwhsn-con02a:19d045e8": {
+    "verdict": "upheld",
+    "note": "test-international-glilpdwhsn-con02b is judged relevant and test-politics-oglilpdwhsn-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-glilpdwhsn-con03a:44766a29": {
+    "verdict": "upheld",
+    "note": "test-international-glilpdwhsn-con03b is judged relevant and test-politics-oglilpdwhsn-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-glilpdwhsn-con04a:67ce6caa": {
+    "verdict": "upheld",
+    "note": "test-international-glilpdwhsn-con04b is judged relevant and test-politics-oglilpdwhsn-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-glilpdwhsn-pro01a:22043a2a": {
+    "verdict": "upheld",
+    "note": "test-international-glilpdwhsn-pro01b is judged relevant and test-politics-oglilpdwhsn-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-glilpdwhsn-pro02a:c1735872": {
+    "verdict": "upheld",
+    "note": "test-international-glilpdwhsn-pro02b is judged relevant and test-politics-oglilpdwhsn-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-glilpdwhsn-pro03a:5f59fc2d": {
+    "verdict": "upheld",
+    "note": "test-international-glilpdwhsn-pro03b is judged relevant and test-politics-oglilpdwhsn-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-con01a:200af90e": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-con01b is judged relevant and test-environment-aiahwagit-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-con02a:0a94997e": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-con02b is judged relevant and test-environment-aiahwagit-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-con03a:8c2d1c73": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-con03b is judged relevant and test-environment-aiahwagit-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-con04a:76bcfb39": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-con04b is judged relevant and test-environment-aiahwagit-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-pro01a:3ac6fac1": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-pro01b is judged relevant and test-environment-aiahwagit-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-pro02a:0024c5dc": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-pro02b is judged relevant and test-environment-aiahwagit-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-pro03a:800c5096": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-pro03b is judged relevant and test-environment-aiahwagit-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-pro04a:dc7d91c2": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-pro04b is judged relevant and test-environment-aiahwagit-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-iiahwagit-pro05a:493896b9": {
+    "verdict": "upheld",
+    "note": "test-international-iiahwagit-pro05b is judged relevant and test-environment-aiahwagit-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-ipecfiepg-con01a:52052cab": {
+    "verdict": "upheld",
+    "note": "test-international-ipecfiepg-con01b is judged relevant and test-politics-cpecfiepg-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-ipecfiepg-con02a:95586f5a": {
+    "verdict": "upheld",
+    "note": "test-international-ipecfiepg-con02b is judged relevant and test-politics-cpecfiepg-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-ipecfiepg-con03a:1afe11b8": {
+    "verdict": "upheld",
+    "note": "test-international-ipecfiepg-con03b is judged relevant and test-politics-cpecfiepg-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-ipecfiepg-con04a:c7ea0f95": {
+    "verdict": "upheld",
+    "note": "test-international-ipecfiepg-con04b is judged relevant and test-politics-cpecfiepg-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-ipecfiepg-pro01a:3c48beb9": {
+    "verdict": "upheld",
+    "note": "test-international-ipecfiepg-pro01b is judged relevant and test-politics-cpecfiepg-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-ipecfiepg-pro02a:185f72f1": {
+    "verdict": "upheld",
+    "note": "test-international-ipecfiepg-pro02b is judged relevant and test-politics-cpecfiepg-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-international-ipecfiepg-pro03a:0a6b8eb8": {
+    "verdict": "upheld",
+    "note": "test-international-ipecfiepg-pro03b is judged relevant and test-politics-cpecfiepg-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-con01a:0d5d456a": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-con01b is judged relevant and test-free-speech-debate-fsaphgiap-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-con02a:bac6d202": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-con02b is judged relevant and test-free-speech-debate-fsaphgiap-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-con03a:3a1bd09e": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-con03b is judged relevant and test-free-speech-debate-fsaphgiap-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-con04a:736b1203": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-con04b is judged relevant and test-free-speech-debate-fsaphgiap-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-pro01a:9d0b323d": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-pro01b is judged relevant and test-free-speech-debate-fsaphgiap-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-pro02a:e401756d": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-pro02b is judged relevant and test-free-speech-debate-fsaphgiap-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-pro03a:d7503f81": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-pro03b is judged relevant and test-free-speech-debate-fsaphgiap-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cdfsaphgiap-pro04a:dfcf78e1": {
+    "verdict": "upheld",
+    "note": "test-politics-cdfsaphgiap-pro04b is judged relevant and test-free-speech-debate-fsaphgiap-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cpecfiepg-con01a:1f406f8a": {
+    "verdict": "upheld",
+    "note": "test-politics-cpecfiepg-con01b is judged relevant and test-international-ipecfiepg-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cpecfiepg-con02a:c2569f26": {
+    "verdict": "upheld",
+    "note": "test-politics-cpecfiepg-con02b is judged relevant and test-international-ipecfiepg-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cpecfiepg-con03a:b41d3284": {
+    "verdict": "upheld",
+    "note": "test-politics-cpecfiepg-con03b is judged relevant and test-international-ipecfiepg-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cpecfiepg-con04a:6dd62885": {
+    "verdict": "upheld",
+    "note": "test-politics-cpecfiepg-con04b is judged relevant and test-international-ipecfiepg-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cpecfiepg-pro01a:73038f4c": {
+    "verdict": "upheld",
+    "note": "test-politics-cpecfiepg-pro01b is judged relevant and test-international-ipecfiepg-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cpecfiepg-pro02a:b1c80feb": {
+    "verdict": "upheld",
+    "note": "test-politics-cpecfiepg-pro02b is judged relevant and test-international-ipecfiepg-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-cpecfiepg-pro03a:8ceec5e3": {
+    "verdict": "upheld",
+    "note": "test-politics-cpecfiepg-pro03b is judged relevant and test-international-ipecfiepg-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-dhbanhrnw-pro02a:ee7f2683": {
+    "verdict": "upheld",
+    "note": "test-politics-dhbanhrnw-pro02b is judged relevant and test-politics-dhbanhrnw-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-dhbanhrnw-pro03a:d6a0c3a8": {
+    "verdict": "upheld",
+    "note": "test-politics-dhbanhrnw-pro03b is judged relevant and test-politics-dhbanhrnw-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-con01a:8a21d7ff": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-con01b is judged relevant and test-religion-grcrgshwbr-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-con02a:1a93f58b": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-con02b is judged relevant and test-religion-grcrgshwbr-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-con03a:5b9ef35e": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-con03b is judged relevant and test-religion-grcrgshwbr-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-con04a:3b991b54": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-con04b is judged relevant and test-religion-grcrgshwbr-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-pro01a:6d8e2d27": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-pro01b is judged relevant and test-religion-grcrgshwbr-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-pro02a:95936c61": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-pro02b is judged relevant and test-religion-grcrgshwbr-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-pro03a:f01fbc24": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-pro03b is judged relevant and test-religion-grcrgshwbr-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-pro04a:d6547c10": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-pro04b is judged relevant and test-religion-grcrgshwbr-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-grcrgshwbr-pro05a:2c7a0d80": {
+    "verdict": "upheld",
+    "note": "test-politics-grcrgshwbr-pro05b is judged relevant and test-religion-grcrgshwbr-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oepdlhfcefp-con01a:e39b54f4": {
+    "verdict": "upheld",
+    "note": "test-politics-oepdlhfcefp-con01b is judged relevant and test-international-epdlhfcefp-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oepdlhfcefp-con02a:9c21ded2": {
+    "verdict": "upheld",
+    "note": "test-politics-oepdlhfcefp-con02b is judged relevant and test-international-epdlhfcefp-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oepdlhfcefp-con03a:6d458f2a": {
+    "verdict": "upheld",
+    "note": "test-politics-oepdlhfcefp-con03b is judged relevant and test-international-epdlhfcefp-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oepdlhfcefp-pro01a:1d866666": {
+    "verdict": "upheld",
+    "note": "test-politics-oepdlhfcefp-pro01b is judged relevant and test-international-epdlhfcefp-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oepdlhfcefp-pro02a:868b5458": {
+    "verdict": "upheld",
+    "note": "test-politics-oepdlhfcefp-pro02b is judged relevant and test-international-epdlhfcefp-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oepdlhfcefp-pro03a:a7808d7c": {
+    "verdict": "upheld",
+    "note": "test-politics-oepdlhfcefp-pro03b is judged relevant and test-international-epdlhfcefp-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oepdlhfcefp-pro04a:7c751fab": {
+    "verdict": "upheld",
+    "note": "test-politics-oepdlhfcefp-pro04b is judged relevant and test-international-epdlhfcefp-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oglilpdwhsn-con01a:31e4db6f": {
+    "verdict": "upheld",
+    "note": "test-politics-oglilpdwhsn-con01b is judged relevant and test-international-glilpdwhsn-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oglilpdwhsn-con02a:285884fa": {
+    "verdict": "upheld",
+    "note": "test-politics-oglilpdwhsn-con02b is judged relevant and test-international-glilpdwhsn-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oglilpdwhsn-con03a:d1bc5859": {
+    "verdict": "upheld",
+    "note": "test-politics-oglilpdwhsn-con03b is judged relevant and test-international-glilpdwhsn-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oglilpdwhsn-con04a:25204e47": {
+    "verdict": "upheld",
+    "note": "test-politics-oglilpdwhsn-con04b is judged relevant and test-international-glilpdwhsn-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oglilpdwhsn-pro01a:1a4fd080": {
+    "verdict": "upheld",
+    "note": "test-politics-oglilpdwhsn-pro01b is judged relevant and test-international-glilpdwhsn-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oglilpdwhsn-pro02a:d5039228": {
+    "verdict": "upheld",
+    "note": "test-politics-oglilpdwhsn-pro02b is judged relevant and test-international-glilpdwhsn-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-politics-oglilpdwhsn-pro03a:0a9c0d96": {
+    "verdict": "upheld",
+    "note": "test-politics-oglilpdwhsn-pro03b is judged relevant and test-international-glilpdwhsn-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-cmrsgfhbr-con02a:b0416740": {
+    "verdict": "upheld",
+    "note": "test-religion-cmrsgfhbr-con02b is judged relevant and test-religion-cmrsgfhbr-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-cmrsgfhbr-con03a:34b66c2f": {
+    "verdict": "upheld",
+    "note": "test-religion-cmrsgfhbr-con03b is judged relevant and test-religion-cmrsgfhbr-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-con01a:a57b259c": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-con01b is judged relevant and test-politics-grcrgshwbr-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-con02a:5a0e9c64": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-con02b is judged relevant and test-politics-grcrgshwbr-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-con03a:9f976793": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-con03b is judged relevant and test-politics-grcrgshwbr-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-con04a:c764ce86": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-con04b is judged relevant and test-politics-grcrgshwbr-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-pro01a:41e876c9": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-pro01b is judged relevant and test-politics-grcrgshwbr-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-pro02a:397f875c": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-pro02b is judged relevant and test-politics-grcrgshwbr-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-pro03a:1eeb878e": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-pro03b is judged relevant and test-politics-grcrgshwbr-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-pro04a:0df9417d": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-pro04b is judged relevant and test-politics-grcrgshwbr-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-religion-grcrgshwbr-pro05a:998d6997": {
+    "verdict": "upheld",
+    "note": "test-religion-grcrgshwbr-pro05b is judged relevant and test-politics-grcrgshwbr-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-con01a:d3c2f282": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-con01b is judged relevant and test-culture-ascidfakhba-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-con02a:45a6933d": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-con02b is judged relevant and test-culture-ascidfakhba-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-con03a:1b709fd1": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-con03b is judged relevant and test-culture-ascidfakhba-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-con04a:f592d80f": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-con04b is judged relevant and test-culture-ascidfakhba-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-pro01a:b343ccd5": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-pro01b is judged relevant and test-culture-ascidfakhba-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-pro02a:a29b10fd": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-pro02b is judged relevant and test-culture-ascidfakhba-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-pro03a:b5b428be": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-pro03b is judged relevant and test-culture-ascidfakhba-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-ascidfakhba-pro04a:54b3276a": {
+    "verdict": "upheld",
+    "note": "test-science-ascidfakhba-pro04b is judged relevant and test-culture-ascidfakhba-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-cpisydfphwj-con01a:07efeaaf": {
+    "verdict": "upheld",
+    "note": "test-science-cpisydfphwj-con01b is judged relevant and test-society-cpisydfphwj-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-cpisydfphwj-con02a:019981f2": {
+    "verdict": "upheld",
+    "note": "test-science-cpisydfphwj-con02b is judged relevant and test-society-cpisydfphwj-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-cpisydfphwj-con03a:0cb07b5b": {
+    "verdict": "upheld",
+    "note": "test-science-cpisydfphwj-con03b is judged relevant and test-society-cpisydfphwj-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-cpisydfphwj-pro01a:3f7aba9f": {
+    "verdict": "upheld",
+    "note": "test-science-cpisydfphwj-pro01b is judged relevant and test-society-cpisydfphwj-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-cpisydfphwj-pro02a:1ea6ebb7": {
+    "verdict": "upheld",
+    "note": "test-science-cpisydfphwj-pro02b is judged relevant and test-society-cpisydfphwj-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-cpisydfphwj-pro03a:ec2f19f2": {
+    "verdict": "upheld",
+    "note": "test-science-cpisydfphwj-pro03b is judged relevant and test-society-cpisydfphwj-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-con01a:f62d3853": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-con01b is judged relevant and test-environment-assgbatj-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-con02a:b999cf4b": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-con02b is judged relevant and test-environment-assgbatj-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-con03a:ee4bf2ad": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-con03b is judged relevant and test-environment-assgbatj-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-con04a:b69aca20": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-con04b is judged relevant and test-environment-assgbatj-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-con05a:173aa707": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-con05b is judged relevant and test-environment-assgbatj-con05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-pro01a:06c857da": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-pro01b is judged relevant and test-environment-assgbatj-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-pro02a:e075851f": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-pro02b is judged relevant and test-environment-assgbatj-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-pro03a:0efe55e1": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-pro03b is judged relevant and test-environment-assgbatj-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-pro04a:0579a4d6": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-pro04b is judged relevant and test-environment-assgbatj-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-science-eassgbatj-pro05a:2a713be3": {
+    "verdict": "upheld",
+    "note": "test-science-eassgbatj-pro05b is judged relevant and test-environment-assgbatj-pro05b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-cpisydfphwj-con01a:503d6e84": {
+    "verdict": "upheld",
+    "note": "test-society-cpisydfphwj-con01b is judged relevant and test-science-cpisydfphwj-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-cpisydfphwj-con02a:6e86e3cb": {
+    "verdict": "upheld",
+    "note": "test-society-cpisydfphwj-con02b is judged relevant and test-science-cpisydfphwj-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-cpisydfphwj-con03a:fc87bfa2": {
+    "verdict": "upheld",
+    "note": "test-society-cpisydfphwj-con03b is judged relevant and test-science-cpisydfphwj-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-cpisydfphwj-pro01a:debbb1a0": {
+    "verdict": "upheld",
+    "note": "test-society-cpisydfphwj-pro01b is judged relevant and test-science-cpisydfphwj-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-cpisydfphwj-pro02a:ee991ac7": {
+    "verdict": "upheld",
+    "note": "test-society-cpisydfphwj-pro02b is judged relevant and test-science-cpisydfphwj-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-cpisydfphwj-pro03a:cde64b96": {
+    "verdict": "upheld",
+    "note": "test-society-cpisydfphwj-pro03b is judged relevant and test-science-cpisydfphwj-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epiasghbf-con01a:865a8bf3": {
+    "verdict": "upheld",
+    "note": "test-society-epiasghbf-con01b is judged relevant and test-economy-epiasghbf-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epiasghbf-con02a:3f39678c": {
+    "verdict": "upheld",
+    "note": "test-society-epiasghbf-con02b is judged relevant and test-economy-epiasghbf-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epiasghbf-con03a:b13f74f7": {
+    "verdict": "upheld",
+    "note": "test-society-epiasghbf-con03b is judged relevant and test-economy-epiasghbf-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epiasghbf-con04a:45a93f60": {
+    "verdict": "upheld",
+    "note": "test-society-epiasghbf-con04b is judged relevant and test-economy-epiasghbf-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epiasghbf-pro01a:1fbfda2b": {
+    "verdict": "upheld",
+    "note": "test-society-epiasghbf-pro01b is judged relevant and test-economy-epiasghbf-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epiasghbf-pro02a:9696385f": {
+    "verdict": "upheld",
+    "note": "test-society-epiasghbf-pro02b is judged relevant and test-economy-epiasghbf-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epiasghbf-pro03a:fd018d48": {
+    "verdict": "upheld",
+    "note": "test-society-epiasghbf-pro03b is judged relevant and test-economy-epiasghbf-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-con01a:a036623b": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-con01b is judged relevant and test-economy-epsihbdns-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-con02a:ec0d73eb": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-con02b is judged relevant and test-economy-epsihbdns-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-con03a:8cc61879": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-con03b is judged relevant and test-economy-epsihbdns-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-con04a:993b997f": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-con04b is judged relevant and test-economy-epsihbdns-con04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-pro01a:256c407a": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-pro01b is judged relevant and test-economy-epsihbdns-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-pro02a:d0c97000": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-pro02b is judged relevant and test-economy-epsihbdns-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-pro03a:0ee3d538": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-pro03b is judged relevant and test-economy-epsihbdns-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-epsihbdns-pro04a:13a47cc5": {
+    "verdict": "upheld",
+    "note": "test-society-epsihbdns-pro04b is judged relevant and test-economy-epsihbdns-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-tlhrilsfhwr-con01a:0b2499a3": {
+    "verdict": "upheld",
+    "note": "test-society-tlhrilsfhwr-con01b is judged relevant and test-culture-tlhrilsfhwr-con01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-tlhrilsfhwr-con02a:cbfeab43": {
+    "verdict": "upheld",
+    "note": "test-society-tlhrilsfhwr-con02b is judged relevant and test-culture-tlhrilsfhwr-con02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-tlhrilsfhwr-con03a:8b54e5e0": {
+    "verdict": "upheld",
+    "note": "test-society-tlhrilsfhwr-con03b is judged relevant and test-culture-tlhrilsfhwr-con03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-tlhrilsfhwr-pro01a:5296c88b": {
+    "verdict": "upheld",
+    "note": "test-society-tlhrilsfhwr-pro01b is judged relevant and test-culture-tlhrilsfhwr-pro01b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-tlhrilsfhwr-pro02a:096f6e9e": {
+    "verdict": "upheld",
+    "note": "test-society-tlhrilsfhwr-pro02b is judged relevant and test-culture-tlhrilsfhwr-pro02b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-tlhrilsfhwr-pro03a:4050ae14": {
+    "verdict": "upheld",
+    "note": "test-society-tlhrilsfhwr-pro03b is judged relevant and test-culture-tlhrilsfhwr-pro03b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  },
+  "unjudged-copy:test-society-tlhrilsfhwr-pro04a:6ee16c48": {
+    "verdict": "upheld",
+    "note": "test-society-tlhrilsfhwr-pro04b is judged relevant and test-culture-tlhrilsfhwr-pro04b is the same document under another id. I compared the argument text: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+  }
+}

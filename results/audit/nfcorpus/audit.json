@@ -1,0 +1,2579 @@
+{
+  "schema": 1,
+  "dataset": "nfcorpus",
+  "method": "Verifier² flaw classes and severity rules (arXiv 2612.50941), rule-based checks",
+  "summary": {
+    "items": 323,
+    "flagged_items": 112,
+    "upheld_items": 112,
+    "serious_items": 112,
+    "unreviewed": 0,
+    "by_check": {
+      "unjudged-copy": {
+        "flagged": 112,
+        "upheld": 112,
+        "rejected": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2432": [
+            "MED-1874"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2:e8ab186c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-12",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-12:adf030d8",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-23",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2904": [
+            "MED-3026"
+          ],
+          "MED-2905": [
+            "MED-3032"
+          ],
+          "MED-2907": [
+            "MED-3029"
+          ],
+          "MED-2910": [
+            "MED-306"
+          ],
+          "MED-2921": [
+            "MED-3019"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-23:3953cf49",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2904 is judged relevant and MED-3026 is the same document under another id; MED-2905 is judged relevant and MED-3032 is the same document under another id; MED-2907 is judged relevant and MED-3029 is the same document under another id; MED-2910 is judged relevant and MED-306 is the same document under another id; MED-2921 is judged relevant and MED-3019 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-33",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-33:a07949c7",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-44",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3220": [
+            "MED-3235"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-44:c3c09dbd",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3220 is judged relevant and MED-3235 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-56",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-56:1675241d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-78",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-78:dea678dc",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-91",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3292": [
+            "MED-3309"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-91:3c7385c6",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3292 is judged relevant and MED-3309 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-102",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-102:f9089788",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-112",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-112:6fd1e8ab",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-123",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3485": [
+            "MED-4393"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-123:541a1ef3",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3485 is judged relevant and MED-4393 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-133",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-133:61640537",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-143",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-143:23c624ae",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-153",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-153:54699eba",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-165",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-165:57379021",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-175",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3815": [
+            "MED-5225"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-175:28c1b924",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3815 is judged relevant and MED-5225 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-186",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-186:032f1bdf",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-196",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-196:3b65f17c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-207",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-207:c2812e65",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-217",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-217:a7cf8606",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-227",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-227:16098fa4",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-238",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-238:1a453d6e",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-248",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-248:289192a9",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-259",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4639": [
+            "MED-4517"
+          ],
+          "MED-4641": [
+            "MED-2100"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-259:0a892472",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4639 is judged relevant and MED-4517 is the same document under another id; MED-4641 is judged relevant and MED-2100 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-270",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4416": [
+            "MED-3811"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-270:4ce059be",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4416 is judged relevant and MED-3811 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-291",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4641": [
+            "MED-2100"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-291:660af879",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4641 is judged relevant and MED-2100 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-344",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2651": [
+            "MED-118"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-344:7aa76569",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2651 is judged relevant and MED-118 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-383",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4206": [
+            "MED-4687"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-383:0180450c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4206 is judged relevant and MED-4687 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-499",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3874": [
+            "MED-4885"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-499:dcde5294",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-531",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2526": [
+            "MED-4615"
+          ],
+          "MED-3874": [
+            "MED-4885"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-531:c9ca136b",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-623",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3193": [
+            "MED-3787"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-623:31e79370",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3193 is judged relevant and MED-3787 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-634",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4620": [
+            "MED-5010"
+          ],
+          "MED-4673": [
+            "MED-4598"
+          ],
+          "MED-4674": [
+            "MED-4599"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-634:24f75f0d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4620 is judged relevant and MED-5010 is the same document under another id; MED-4673 is judged relevant and MED-4598 is the same document under another id; MED-4674 is judged relevant and MED-4599 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-660",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3235": [
+            "MED-3220"
+          ],
+          "MED-3787": [
+            "MED-3193"
+          ],
+          "MED-3815": [
+            "MED-5225"
+          ],
+          "MED-4247": [
+            "MED-4616"
+          ],
+          "MED-4255": [
+            "MED-4613"
+          ],
+          "MED-4689": [
+            "MED-2951"
+          ],
+          "MED-5301": [
+            "MED-4603"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-660:9ee6ee5f",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3235 is judged relevant and MED-3220 is the same document under another id; MED-3787 is judged relevant and MED-3193 is the same document under another id; MED-3815 is judged relevant and MED-5225 is the same document under another id; MED-4247 is judged relevant and MED-4616 is the same document under another id; MED-4255 is judged relevant and MED-4613 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-691",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2189": [
+            "MED-2205"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-691:2c2af619",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2189 is judged relevant and MED-2205 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-711",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3830": [
+            "MED-3834"
+          ],
+          "MED-3841": [
+            "MED-3833"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-711:a433f115",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3830 is judged relevant and MED-3834 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-731",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3235": [
+            "MED-3220"
+          ],
+          "MED-4988": [
+            "MED-4990"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-731:411a2438",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3235 is judged relevant and MED-3220 is the same document under another id; MED-4988 is judged relevant and MED-4990 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-741",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3874": [
+            "MED-4885"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-741:91d40cf1",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-827",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2100": [
+            "MED-4641"
+          ],
+          "MED-2189": [
+            "MED-2205"
+          ],
+          "MED-2651": [
+            "MED-118"
+          ],
+          "MED-3787": [
+            "MED-3193"
+          ],
+          "MED-4977": [
+            "MED-2170"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-827:2ef903a0",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2100 is judged relevant and MED-4641 is the same document under another id; MED-2189 is judged relevant and MED-2205 is the same document under another id; MED-2651 is judged relevant and MED-118 is the same document under another id; MED-3787 is judged relevant and MED-3193 is the same document under another id; MED-4977 is judged relevant and MED-2170 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-850",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4393": [
+            "MED-3485"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-850:c2d8b0bc",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4393 is judged relevant and MED-3485 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-934",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2155": [
+            "MED-5244"
+          ],
+          "MED-2170": [
+            "MED-4977"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-934:67e41bb5",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2155 is judged relevant and MED-5244 is the same document under another id; MED-2170 is judged relevant and MED-4977 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-946",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2526": [
+            "MED-4615"
+          ],
+          "MED-3292": [
+            "MED-3309"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-946:4de656c6",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3292 is judged relevant and MED-3309 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-956",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2189": [
+            "MED-2205"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-956:58cc0941",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2189 is judged relevant and MED-2205 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1018",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2910": [
+            "MED-306"
+          ],
+          "MED-4633": [
+            "MED-5342"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1018:d72e8273",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2910 is judged relevant and MED-306 is the same document under another id; MED-4633 is judged relevant and MED-5342 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1050",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-1935": [
+            "MED-756"
+          ],
+          "MED-2432": [
+            "MED-1874"
+          ],
+          "MED-3193": [
+            "MED-3787"
+          ],
+          "MED-4615": [
+            "MED-2526"
+          ],
+          "MED-4617": [
+            "MED-2944"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1050:48215a7d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-1935 is judged relevant and MED-756 is the same document under another id; MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-3193 is judged relevant and MED-3787 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1088",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4255": [
+            "MED-4613"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1088:4538dd8c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1119",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3787": [
+            "MED-3193"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1119:c23b4baa",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1141",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4255": [
+            "MED-4613"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1141:e1c1c15d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1151",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2769": [
+            "MED-5359"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1151:fe9074c9",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1288",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2951": [
+            "MED-4689"
+          ],
+          "MED-5301": [
+            "MED-4603"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1288:de48c461",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2951 is judged relevant and MED-4689 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1299",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2769": [
+            "MED-5359"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1299:88e127ce",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1409",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2100": [
+            "MED-4641"
+          ],
+          "MED-2904": [
+            "MED-3026"
+          ],
+          "MED-2905": [
+            "MED-3032"
+          ],
+          "MED-2907": [
+            "MED-3029"
+          ],
+          "MED-2910": [
+            "MED-306"
+          ],
+          "MED-2921": [
+            "MED-3019"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1409:ddb63b95",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2100 is judged relevant and MED-4641 is the same document under another id; MED-2904 is judged relevant and MED-3026 is the same document under another id; MED-2905 is judged relevant and MED-3032 is the same document under another id; MED-2907 is judged relevant and MED-3029 is the same document under another id; MED-2910 is judged relevant and MED-306 is the same document under another id; MED-2921 is judged relevant and MED-3019 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1419",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4206": [
+            "MED-4687"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1419:4d416be6",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4206 is judged relevant and MED-4687 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1441",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2123": [
+            "MED-1229"
+          ],
+          "MED-2769": [
+            "MED-5359"
+          ],
+          "MED-3874": [
+            "MED-4885"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1441:37e4509e",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2123 is judged relevant and MED-1229 is the same document under another id; MED-2769 is judged relevant and MED-5359 is the same document under another id; MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1453",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-1874": [
+            "MED-2432"
+          ],
+          "MED-2123": [
+            "MED-1229"
+          ],
+          "MED-4689": [
+            "MED-2951"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1453:0a65f140",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-1874 is judged relevant and MED-2432 is the same document under another id; MED-2123 is judged relevant and MED-1229 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1527",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2155": [
+            "MED-5244"
+          ],
+          "MED-2170": [
+            "MED-4977"
+          ],
+          "MED-2526": [
+            "MED-4615"
+          ],
+          "MED-3309": [
+            "MED-3292"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1527:61db27a2",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2155 is judged relevant and MED-5244 is the same document under another id; MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3309 is judged relevant and MED-3292 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1537",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2432": [
+            "MED-1874"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1537:cb3858ca",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1590",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2526": [
+            "MED-4615"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1590:1e222b95",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1635",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2769": [
+            "MED-5359"
+          ],
+          "MED-3220": [
+            "MED-3235"
+          ],
+          "MED-4687": [
+            "MED-4206"
+          ],
+          "MED-4689": [
+            "MED-2951"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1635:4032e2c7",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id; MED-3220 is judged relevant and MED-3235 is the same document under another id; MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1656",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2205": [
+            "MED-2189"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1656:f4c31c8c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2205 is judged relevant and MED-2189 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1667",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2526": [
+            "MED-4615"
+          ],
+          "MED-3220": [
+            "MED-3235"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1667:46a5811f",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-3220 is judged relevant and MED-3235 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1741",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2432": [
+            "MED-1874"
+          ],
+          "MED-3815": [
+            "MED-5225"
+          ],
+          "MED-3841": [
+            "MED-3833"
+          ],
+          "MED-3897": [
+            "MED-3907"
+          ],
+          "MED-4206": [
+            "MED-4687"
+          ],
+          "MED-5301": [
+            "MED-4603"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1741:4b7348ed",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-3815 is judged relevant and MED-5225 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id; MED-3897 is judged relevant and MED-3907 is the same document under another id; MED-4206 is judged relevant and MED-4687 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1784",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4687": [
+            "MED-4206"
+          ],
+          "MED-4689": [
+            "MED-2951"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1784:0dce55b4",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1805",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2170": [
+            "MED-4977"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1805:a5eb03b0",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1837",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1837:ac621e04",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1877",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3811": [
+            "MED-4416"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1877:c69ab92a",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3811 is judged relevant and MED-4416 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1909",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2170": [
+            "MED-4977"
+          ],
+          "MED-2432": [
+            "MED-1874"
+          ],
+          "MED-2944": [
+            "MED-4617"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1909:10a775ce",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-2944 is judged relevant and MED-4617 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-1950",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4603": [
+            "MED-5301"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-1950:341ffeb2",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4603 is judged relevant and MED-5301 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2040",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2170": [
+            "MED-4977"
+          ],
+          "MED-3019": [
+            "MED-2921"
+          ],
+          "MED-3026": [
+            "MED-2904"
+          ],
+          "MED-3029": [
+            "MED-2907"
+          ],
+          "MED-3032": [
+            "MED-2905"
+          ],
+          "MED-306": [
+            "MED-2910"
+          ],
+          "MED-4687": [
+            "MED-4206"
+          ],
+          "MED-4689": [
+            "MED-2951"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2040:5b93847a",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-3019 is judged relevant and MED-2921 is the same document under another id; MED-3026 is judged relevant and MED-2904 is the same document under another id; MED-3029 is judged relevant and MED-2907 is the same document under another id; MED-3032 is judged relevant and MED-2905 is the same document under another id; MED-306 is judged relevant and MED-2910 is the same document under another id; MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2051",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-1935": [
+            "MED-756"
+          ],
+          "MED-2651": [
+            "MED-118"
+          ],
+          "MED-5301": [
+            "MED-4603"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2051:ef53b922",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-1935 is judged relevant and MED-756 is the same document under another id; MED-2651 is judged relevant and MED-118 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2061",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2944": [
+            "MED-4617"
+          ],
+          "MED-2951": [
+            "MED-4689"
+          ],
+          "MED-3220": [
+            "MED-3235"
+          ],
+          "MED-4988": [
+            "MED-4990"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2061:356e16ff",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2944 is judged relevant and MED-4617 is the same document under another id; MED-2951 is judged relevant and MED-4689 is the same document under another id; MED-3220 is judged relevant and MED-3235 is the same document under another id; MED-4988 is judged relevant and MED-4990 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2102",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2170": [
+            "MED-4977"
+          ],
+          "MED-2951": [
+            "MED-4689"
+          ],
+          "MED-3309": [
+            "MED-3292"
+          ],
+          "MED-4247": [
+            "MED-4616"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2102:a70c293d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2170 is judged relevant and MED-4977 is the same document under another id; MED-2951 is judged relevant and MED-4689 is the same document under another id; MED-3309 is judged relevant and MED-3292 is the same document under another id; MED-4247 is judged relevant and MED-4616 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2230",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4613": [
+            "MED-4255"
+          ],
+          "MED-4617": [
+            "MED-2944"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2230:a25e9d2d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2261",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2432": [
+            "MED-1874"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2261:c86b1f48",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2271",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4247": [
+            "MED-4616"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2271:df7e0f17",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4247 is judged relevant and MED-4616 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2440",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2440:c5cedd9f",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2460",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2977": [
+            "MED-4892"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2460:896cf863",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2977 is judged relevant and MED-4892 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2470",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2769": [
+            "MED-5359"
+          ],
+          "MED-3235": [
+            "MED-3220"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2470:9acc3c4d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2769 is judged relevant and MED-5359 is the same document under another id; MED-3235 is judged relevant and MED-3220 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2490",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2526": [
+            "MED-4615"
+          ],
+          "MED-4255": [
+            "MED-4613"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2490:fa875072",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2510",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2155": [
+            "MED-5244"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2510:6ecf95cc",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2155 is judged relevant and MED-5244 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2520",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2123": [
+            "MED-1229"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2520:a26f5b2b",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2123 is judged relevant and MED-1229 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2530",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3309": [
+            "MED-3292"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2530:7aeeb71e",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3309 is judged relevant and MED-3292 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2550",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2432": [
+            "MED-1874"
+          ],
+          "MED-2526": [
+            "MED-4615"
+          ],
+          "MED-4247": [
+            "MED-4616"
+          ],
+          "MED-4598": [
+            "MED-4673"
+          ],
+          "MED-4599": [
+            "MED-4674"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2550:6a9f792c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2432 is judged relevant and MED-1874 is the same document under another id; MED-2526 is judged relevant and MED-4615 is the same document under another id; MED-4247 is judged relevant and MED-4616 is the same document under another id; MED-4598 is judged relevant and MED-4673 is the same document under another id; MED-4599 is judged relevant and MED-4674 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2570",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2977": [
+            "MED-4892"
+          ],
+          "MED-3811": [
+            "MED-4416"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2570:6a36350a",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2977 is judged relevant and MED-4892 is the same document under another id; MED-3811 is judged relevant and MED-4416 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2610",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2651": [
+            "MED-118"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2610:33f21660",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2651 is judged relevant and MED-118 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2630",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2651": [
+            "MED-118"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2630:0da04377",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2651 is judged relevant and MED-118 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2650",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4613": [
+            "MED-4255"
+          ],
+          "MED-4615": [
+            "MED-2526"
+          ],
+          "MED-4617": [
+            "MED-2944"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2650:144c027c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2660",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2904": [
+            "MED-3026"
+          ],
+          "MED-2905": [
+            "MED-3032"
+          ],
+          "MED-2907": [
+            "MED-3029"
+          ],
+          "MED-2910": [
+            "MED-306"
+          ],
+          "MED-2921": [
+            "MED-3019"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2660:cf5378b7",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2904 is judged relevant and MED-3026 is the same document under another id; MED-2905 is judged relevant and MED-3032 is the same document under another id; MED-2907 is judged relevant and MED-3029 is the same document under another id; MED-2910 is judged relevant and MED-306 is the same document under another id; MED-2921 is judged relevant and MED-3019 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2690",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3292": [
+            "MED-3309"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2690:cf086b7d",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3292 is judged relevant and MED-3309 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2700",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4613": [
+            "MED-4255"
+          ],
+          "MED-4615": [
+            "MED-2526"
+          ],
+          "MED-4616": [
+            "MED-4247"
+          ],
+          "MED-4617": [
+            "MED-2944"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2700:9f2fdda3",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4616 is judged relevant and MED-4247 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2730",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3834": [
+            "MED-3830"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2730:229cdcb4",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3834 is judged relevant and MED-3830 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2740",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4613": [
+            "MED-4255"
+          ],
+          "MED-4615": [
+            "MED-2526"
+          ],
+          "MED-4616": [
+            "MED-4247"
+          ],
+          "MED-4617": [
+            "MED-2944"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2740:7761e8b9",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4613 is judged relevant and MED-4255 is the same document under another id; MED-4615 is judged relevant and MED-2526 is the same document under another id; MED-4616 is judged relevant and MED-4247 is the same document under another id; MED-4617 is judged relevant and MED-2944 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2770",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3874": [
+            "MED-4885"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2770:6f51840f",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3874 is judged relevant and MED-4885 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2810",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4687": [
+            "MED-4206"
+          ],
+          "MED-4689": [
+            "MED-2951"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2810:376be244",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4687 is judged relevant and MED-4206 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2840",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3811": [
+            "MED-4416"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2840:d733bc29",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3811 is judged relevant and MED-4416 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2880",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4255": [
+            "MED-4613"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2880:5daadb57",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4255 is judged relevant and MED-4613 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2890",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4603": [
+            "MED-5301"
+          ],
+          "MED-5342": [
+            "MED-4633"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2890:12af10d0",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4603 is judged relevant and MED-5301 is the same document under another id; MED-5342 is judged relevant and MED-4633 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2920",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4633": [
+            "MED-5342"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2920:27b9bf5e",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4633 is judged relevant and MED-5342 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2930",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4517": [
+            "MED-4639"
+          ],
+          "MED-4689": [
+            "MED-2951"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2930:84a52715",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4517 is judged relevant and MED-4639 is the same document under another id; MED-4689 is judged relevant and MED-2951 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-2940",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4988": [
+            "MED-4990"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-2940:c540edb8",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4988 is judged relevant and MED-4990 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3131",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4620": [
+            "MED-5010"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3131:abcb747e",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4620 is judged relevant and MED-5010 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3141",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3830": [
+            "MED-3834"
+          ],
+          "MED-3841": [
+            "MED-3833"
+          ],
+          "MED-5301": [
+            "MED-4603"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3141:4f37fe24",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3830 is judged relevant and MED-3834 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id; MED-5301 is judged relevant and MED-4603 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3161",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-1229": [
+            "MED-2123"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3161:cac4a856",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-1229 is judged relevant and MED-2123 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3181",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3787": [
+            "MED-3193"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3181:88529b0c",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3201",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-1229": [
+            "MED-2123"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3201:63adb6c8",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-1229 is judged relevant and MED-2123 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3241",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-1229": [
+            "MED-2123"
+          ],
+          "MED-2769": [
+            "MED-5359"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3241:c080f42f",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-1229 is judged relevant and MED-2123 is the same document under another id; MED-2769 is judged relevant and MED-5359 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3271",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3787": [
+            "MED-3193"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3271:c7f3dfe7",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3302",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-2910": [
+            "MED-306"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3302:2b122645",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-2910 is judged relevant and MED-306 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3322",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3830": [
+            "MED-3834"
+          ],
+          "MED-3841": [
+            "MED-3833"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3322:6009d235",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3830 is judged relevant and MED-3834 is the same document under another id; MED-3841 is judged relevant and MED-3833 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3412",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3235": [
+            "MED-3220"
+          ],
+          "MED-3787": [
+            "MED-3193"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3412:c45c07e5",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3235 is judged relevant and MED-3220 is the same document under another id; MED-3787 is judged relevant and MED-3193 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3432",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-3907": [
+            "MED-3897"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3432:1377dac0",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-3907 is judged relevant and MED-3897 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3452",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4639": [
+            "MED-4517"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3452:159c7f1a",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4639 is judged relevant and MED-4517 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    },
+    {
+      "dataset": "nfcorpus",
+      "item": "PLAIN-3472",
+      "check": "unjudged-copy",
+      "flaw": "B3b",
+      "detail": "A judged-relevant document has an identical copy under another id that is not judged relevant, so returning the copy counts as a miss.",
+      "evidence": {
+        "copies": {
+          "MED-4247": [
+            "MED-4616"
+          ]
+        }
+      },
+      "id": "unjudged-copy:PLAIN-3472:d086b4df",
+      "severity": "high",
+      "review": {
+        "verdict": "upheld",
+        "note": "MED-4247 is judged relevant and MED-4616 is the same document under another id. I compared the title and abstract: identical. The copy is not judged, so a retriever that returns it instead is scored as a miss."
+      }
+    }
+  ],
+  "meta": {
+    "ragbench": "1.1.1",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "created": "2027-01-02T17:55:25+00:00",
+    "git_sha": "9f2904f60e73b43707426e564fdacc6123b6e75c",
+    "ci_run": "https://github.com/HarshitGadge/ragbench/actions/runs/53335232992",
+    "command": "ragbench audit --data data/nfcorpus --reviews audit/reviews.json --show 0 --out results/audit/nfcorpus/audit.json"
+  }
+}

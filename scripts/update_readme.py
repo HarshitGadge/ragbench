@@ -4,8 +4,8 @@
     python scripts/update_readme.py --check   # exit 1 if README.md is out of date (CI)
 
 Nothing between the markers is typed by hand: the table comes from the result files,
-the comparison lines from each dataset's compare*.json files, and the regression table
-from results/regressions/.
+the comparison lines from each dataset's compare*.json files, the regression table
+from results/regressions/, and the audit table from results/audit/ and audit/corrections/.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ import json
 import sys
 from pathlib import Path
 
+from ragbench.audit import load_corrections, relabel
 from ragbench.faithfulness import calibration
 from ragbench.report import markdown_table
 from ragbench.runner import RunResult
@@ -25,6 +26,8 @@ START, END = "<!-- results:start -->", "<!-- results:end -->"
 F_START, F_END = "<!-- faithfulness:start -->", "<!-- faithfulness:end -->"
 # Optional third block: questions that an earlier run passed and a later one fails.
 R_START, R_END = "<!-- regressions:start -->", "<!-- regressions:end -->"
+# Optional fourth block: the test-set audit (results/audit/) and the label corrections.
+A_START, A_END = "<!-- audit:start -->", "<!-- audit:end -->"
 
 
 def _source(metas: list[dict]) -> str:
@@ -184,6 +187,72 @@ def render_regressions(results_dir: Path) -> str:
     return "\n".join(lines)
 
 
+def render_audit(results_dir: Path, corrections_dir: Path) -> str:
+    """Audit counts from results_dir/audit/<dataset>/audit.json, and what corrections change."""
+    files = sorted((results_dir / "audit").glob("*/audit.json"))
+    if not files:
+        return "No audit yet. Run the Audit workflow.\n"
+    lines = [
+        "| Test set | Items | Flagged | Upheld on review | Serious flaw |",
+        "|---|---|---|---|---|",
+    ]
+    checks, metas = [], []
+    for path in files:
+        r = json.loads(path.read_text(encoding="utf-8"))
+        s = r["summary"]
+        pct = 100 * s["serious_items"] / s["items"] if s["items"] else 0.0
+        lines.append(
+            f"| {r['dataset']} | {s['items']} | {s['flagged_items']} | {s['upheld_items']} | "
+            f"{s['serious_items']} ({pct:.1f}%) |"
+        )
+        for check, c in s["by_check"].items():
+            checks.append(
+                f"- {r['dataset']}, {check}: {c['flagged']} flagged, {c['upheld']} upheld, "
+                f"{c['rejected']} rejected"
+            )
+        if s["unreviewed"]:
+            checks.append(f"- {r['dataset']}: {s['unreviewed']} findings not yet reviewed")
+        metas.append(r["meta"])
+    lines.append(
+        "\nAn item is a query (BEIR) or a labelled answer (RAGTruth). A serious flaw is upheld "
+        "on review and rated Critical or High under Verifier²'s fixed rules.\n"
+    )
+    lines.extend(checks)
+    lines.append(f"\nFrom the audit files in results/audit/; {_source(metas)}.\n")
+
+    rows = []
+    for fix_path in sorted(corrections_dir.glob("*.json")):
+        dataset = fix_path.stem
+        fixes = load_corrections(fix_path)
+        for path in sorted((results_dir / "faithfulness" / dataset).glob("*.json")):
+            r = json.loads(path.read_text(encoding="utf-8"))
+            if path.name == "about.json" or not r.get("agreement"):
+                continue
+            before = calibration(r["answers"])
+            after = calibration(relabel(r["answers"], fixes))
+            ff = [c["false_fail"] for c in (before, after)]
+            fp = [c["false_pass"] for c in (before, after)]
+            rows.append(
+                f"| {dataset} | {r['name']} | {before['kappa']:.3f} to {after['kappa']:.3f} | "
+                f"{fp[0]['count']}/{fp[0]['of']} to {fp[1]['count']}/{fp[1]['of']} | "
+                f"{ff[0]['count']}/{ff[0]['of']} to {ff[1]['count']}/{ff[1]['of']} |"
+            )
+        if rows:
+            lines.append(
+                f"With the {len(fixes)} label corrections in audit/corrections/{fix_path.name}, "
+                "the judges' calibration changes as follows (recomputed from the stored "
+                "per-answer scores; no judge is run again):\n"
+            )
+    if rows:
+        lines += [
+            "| Answers | Judge | Kappa | False passes | False fails |",
+            "|---|---|---|---|---|",
+            *rows,
+            "\nRecompute with `ragbench calibrate <result file> --corrections <file>`.\n",
+        ]
+    return "\n".join(lines)
+
+
 def _replace(text: str, start: str, end: str, body: str) -> str:
     head, rest = text.split(start, 1)
     _, tail = rest.split(end, 1)
@@ -195,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--readme", type=Path, default=ROOT / "README.md")
     parser.add_argument("--results", type=Path, default=ROOT / "results")
+    parser.add_argument("--corrections", type=Path, default=ROOT / "audit" / "corrections")
     args = parser.parse_args(argv)
 
     text = args.readme.read_text(encoding="utf-8")
@@ -206,6 +276,8 @@ def main(argv: list[str] | None = None) -> int:
         new = _replace(new, F_START, F_END, render_faithfulness(args.results))
     if R_START in new and R_END in new:
         new = _replace(new, R_START, R_END, render_regressions(args.results))
+    if A_START in new and A_END in new:
+        new = _replace(new, A_START, A_END, render_audit(args.results, args.corrections))
     if args.check:
         if new != text:
             print("README results are out of date: run python scripts/update_readme.py")

@@ -410,6 +410,77 @@ Faithfulness is the mean share of supported claims per answer, with a 95% bootst
 Calibrated against the same human labels, with the run's pass/fail verdict (every claim supported). Kappa is Cohen's kappa between that verdict and the labels (0 is chance agreement, 1 is perfect); Spearman is the rank correlation between the answer's faithfulness score and the labels. The false-pass rate is the share of unfaithful answers the judge passed, the false-fail rate the share of faithful answers it failed, each with a Wilson 95% interval. Recompute with `ragbench calibrate`.
 <!-- faithfulness:end -->
 
+## Audit the test sets
+
+A benchmark score is only as good as its grading. [Verifying the Verifiers](https://arxiv.org/abs/2612.50941)
+audited 15 agent benchmarks with an auditor called Verifier² and found grading flaws that
+could change a result in many of their tasks. Its code, prompts and labels are not released
+yet ([bbsngg/verifier2](https://github.com/bbsngg/verifier2) holds only a README), so
+`ragbench audit` applies the paper's method with deterministic checks and no model:
+it flags items whose grade can't be trusted, a person reviews every finding, and the
+paper's fixed rules rate each upheld finding.
+
+```bash
+ragbench audit --data data/nfcorpus --reviews audit/reviews.json --out audit.json
+ragbench audit --answers data/ragtruth-qa/answers.jsonl \
+  --spans data/ragtruth-raw/response.jsonl --reviews audit/reviews.json
+```
+
+| Check | Flaw class | What it catches |
+|---|---|---|
+| empty query, empty answer or context | B1d | an item nobody could answer |
+| missing or empty relevant document | B1d | a query whose only relevant document is not in the corpus, so every retriever scores 0 |
+| self-judged | B3d | a query judged relevant to itself |
+| unjudged copy | B3b | a judged document that is also in the corpus under another id, unjudged, so retrieving the copy counts as a miss |
+| query in corpus | B6 / B4c | the query's own text is a corpus document under another id that dropping identical ids doesn't remove |
+| duplicate query | B1b | the same query text judged against different documents |
+| faithful label, unstated number | B3d | an answer labelled faithful that states a number the passages don't support |
+| unfaithful label, verbatim span | B3d | an answer labelled unfaithful whose marked span is copied word for word from the passages |
+| duplicate answer | B1b | the same answer to the same question with two labels |
+
+Every finding and its review is in `audit/reviews.json`, and `scripts/audit_sheet.py`
+prints the evidence for each one. The Audit workflow runs the checks on every change to
+them and to the reviews.
+
+<!-- audit:start -->
+| Test set | Items | Flagged | Upheld on review | Serious flaw |
+|---|---|---|---|---|
+| arguana | 1406 | 223 | 223 | 223 (15.9%) |
+| nfcorpus | 323 | 112 | 112 | 112 (34.7%) |
+| ragtruth-qa | 875 | 5 | 5 | 4 (0.5%) |
+| scifact | 300 | 0 | 0 | 0 (0.0%) |
+
+An item is a query (BEIR) or a labelled answer (RAGTruth). A serious flaw is upheld on review and rated Critical or High under Verifier²'s fixed rules.
+
+- arguana, duplicate-query: 2 flagged, 0 upheld, 2 rejected
+- arguana, missing-relevant-doc: 5 flagged, 5 upheld, 0 rejected
+- arguana, query-in-corpus: 108 flagged, 108 upheld, 0 rejected
+- arguana, unjudged-copy: 218 flagged, 218 upheld, 0 rejected
+- nfcorpus, unjudged-copy: 112 flagged, 112 upheld, 0 rejected
+- ragtruth-qa, faithful-label-unstated-number: 4 flagged, 4 upheld, 0 rejected
+- ragtruth-qa, unfaithful-label-verbatim-span: 1 flagged, 1 upheld, 0 rejected
+
+From the audit files in results/audit/; ragbench 1.1.1, commit 9f2904f, workflow run [53335232992](https://github.com/HarshitGadge/ragbench/actions/runs/53335232992).
+
+With the 4 label corrections in audit/corrections/ragtruth-qa.json, the judges' calibration changes as follows (recomputed from the stored per-answer scores; no judge is run again):
+
+| Answers | Judge | Kappa | False passes | False fails |
+|---|---|---|---|---|
+| ragtruth-qa | minicheck-flan-t5-large | 0.218 to 0.225 | 8/160 to 8/164 | 382/715 to 378/711 |
+| ragtruth-qa | nli-deberta-v3-base | 0.114 to 0.119 | 21/160 to 21/164 | 454/715 to 450/711 |
+| ragtruth-qa | token-overlap | 0.153 to 0.154 | 5/160 to 6/164 | 462/715 to 459/711 |
+
+Recompute with `ragbench calibrate <result file> --corrections <file>`.
+<!-- audit:end -->
+
+The checks and the reviews have one author (Claude, the AI assistant that wrote this
+change), where the paper has a model from another provider uphold or reject each finding,
+so treat the upheld counts as one reviewer's until someone else checks them.
+Label corrections go in `audit/corrections/<dataset>.json` with the finding and the
+reason; `ragbench calibrate --corrections` applies them, and nothing under `data/` is
+changed. The BEIR findings are reported here and not yet corrected: counting copies as
+relevant changes every retrieval score, so it belongs in its own change.
+
 ## Make a results table
 
 ```bash

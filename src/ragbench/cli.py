@@ -1,4 +1,5 @@
-"""``ragbench`` command line: run, compare, gate, regress, report, faithfulness, calibrate."""
+"""``ragbench`` command line: run, compare, gate, regress, report, faithfulness, calibrate,
+audit."""
 
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from ragbench import __version__, ragtruth
+from ragbench import __version__, audit, ragtruth
 from ragbench.compare import compare_runs
 from ragbench.datasets import load_beir
 from ragbench.download import KNOWN, download
@@ -27,7 +28,7 @@ from ragbench.gate import MODES, gate
 from ragbench.regress import Scores, regressions
 from ragbench.report import DEFAULT_METRICS, markdown_table
 from ragbench.retriever import load_retriever, parse_params
-from ragbench.runner import RunResult, evaluate
+from ragbench.runner import RunResult, environment, evaluate
 
 
 def _cmd_download(args: argparse.Namespace) -> int:
@@ -274,12 +275,56 @@ def _cmd_calibrate(args: argparse.Namespace) -> int:
         if not isinstance(data, dict) or not isinstance(data.get("answers"), list):
             raise ValueError(f"{path} is not a `ragbench faithfulness` result file")
         threshold = data.get("threshold") if args.threshold is None else args.threshold
-        c = calibration(data["answers"], threshold=args.threshold)
-        print(f"{path}: judge {data.get('name')}, claim threshold {threshold}")
+        answers = data["answers"]
+        if args.corrections:
+            answers = audit.relabel(answers, audit.load_corrections(args.corrections))
+        c = calibration(answers, threshold=args.threshold)
+        note = f", labels corrected by {args.corrections}" if args.corrections else ""
+        print(f"{path}: judge {data.get('name')}, claim threshold {threshold}{note}")
         _print_calibration(c)
         rows.append({"file": str(path), "name": data.get("name"), "threshold": threshold} | c)
     if args.out:
         Path(args.out).write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {args.out}", file=sys.stderr)
+    return 0
+
+
+def _cmd_audit(args: argparse.Namespace) -> int:
+    if (args.data is None) == (args.answers is None):
+        raise ValueError("give either --data (a BEIR folder) or --answers (an answers file)")
+    reviews = audit.load_reviews(args.reviews)
+    if args.data is not None:
+        dataset = load_beir(args.data, args.split)
+        name = args.name or dataset.name
+        dataset.name = name
+        findings = audit.audit_beir(dataset, ignore_identical_ids=not args.keep_identical_ids)
+        items = len(dataset.qrels)
+    else:
+        rows = audit.read_answer_rows(args.answers)
+        name = args.name or args.answers.parent.name
+        spans = audit.ragtruth_spans(args.spans) if args.spans else None
+        findings = audit.audit_answers(rows, name, spans)
+        items = len(rows)
+    meta = environment() | {"command": "ragbench " + shlex.join(args.argv)}
+    result = audit.report(name, findings, items, reviews, meta)
+    s = result["summary"]
+    print(
+        f"{name}: {items} items, {s['flagged_items']} flagged, {s['upheld_items']} upheld on "
+        f"review, {s['serious_items']} with a serious flaw, {s['unreviewed']} findings unreviewed"
+    )
+    for check, counts in s["by_check"].items():
+        print(
+            f"  {check}: {counts['flagged']} flagged, {counts['upheld']} upheld, "
+            f"{counts['rejected']} rejected"
+        )
+    for f in result["findings"][: args.show]:
+        verdict = f.get("review", {}).get("verdict", "unreviewed")
+        print(f"  [{f['flaw']} {f['severity']}, {verdict}] {f['id']}: {f['detail']}")
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         print(f"wrote {args.out}", file=sys.stderr)
     return 0
 
@@ -459,8 +504,37 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="claim support needed to pass (default: the threshold each run used)",
     )
+    p.add_argument(
+        "--corrections",
+        default=None,
+        help="JSON of label corrections from `ragbench audit` reviews; relabels those answers",
+    )
     p.add_argument("--out", default=None, help="write the numbers to this JSON file")
     p.set_defaults(func=_cmd_calibrate)
+
+    p = sub.add_parser(
+        "audit",
+        help="flag test items whose grade can't be trusted (Verifier² flaw classes)",
+        description="Check a BEIR test set (--data) or a labelled answers file (--answers) for "
+        "grading flaws, using the flaw classes and severity rules of Verifier² "
+        "(arXiv 2612.50941). Checks only flag items; verdicts come from --reviews.",
+    )
+    p.add_argument("--data", type=Path, default=None, help="BEIR-format dataset folder")
+    p.add_argument("--split", default="test")
+    p.add_argument("--answers", type=Path, default=None, help="answers.jsonl with labels")
+    p.add_argument(
+        "--spans", type=Path, default=None, help="RAGTruth response.jsonl, for span checks"
+    )
+    p.add_argument("--name", default=None, help="dataset name (default: folder name)")
+    p.add_argument("--reviews", type=Path, default=None, help="JSON of verdicts by finding id")
+    p.add_argument(
+        "--keep-identical-ids",
+        action="store_true",
+        help="audit as if a document whose id equals the query id is scored",
+    )
+    p.add_argument("--show", type=int, default=20, help="print this many findings")
+    p.add_argument("--out", default=None, help="write the audit JSON here")
+    p.set_defaults(func=_cmd_audit)
 
     p = sub.add_parser("report", help="Markdown table of result files")
     p.add_argument("results", nargs="+", type=Path)

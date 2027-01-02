@@ -92,3 +92,37 @@ def test_faithfulness_block(tmp_path):
 
 def test_faithfulness_block_is_optional(tmp_path):
     assert update_readme.render_faithfulness(tmp_path) == "No faithfulness results yet.\n"
+
+
+def test_render_audit(tmp_path):
+    from ragbench.audit import Finding, report
+
+    results = tmp_path / "results"
+    found = [
+        Finding("toy", "a", "faithful-label-unstated-number", "B3d", "d", {"n": ["5"]}),
+        Finding("toy", "b", "faithful-label-unstated-number", "B3d", "d", {"n": ["6"]}),
+    ]
+    reviews = {
+        found[0].id: {"verdict": "upheld", "note": "wrong"},
+        found[1].id: {"verdict": "rejected", "note": "fine"},
+    }
+    audit_file = results / "audit" / "toy" / "audit.json"
+    audit_file.parent.mkdir(parents=True)
+    audit_file.write_text(json.dumps(report("toy", found, 4, reviews, {"ragbench": "9.9"})))
+    answers = [
+        {"id": i, "label": label, "faithfulness": s, "claims": [{"support": s}]}
+        for i, label, s in [("a", 1, 0.0), ("b", 1, 1.0), ("c", 0, 0.0), ("d", 0, 1.0)]
+    ]
+    faith = results / "faithfulness" / "toy" / "judge.json"
+    faith.parent.mkdir(parents=True)
+    faith.write_text(json.dumps({"name": "judge", "agreement": {"auc": 0.5}, "answers": answers}))
+    fixes = tmp_path / "corrections"
+    fixes.mkdir()
+    (fixes / "toy.json").write_text(
+        json.dumps({"a": {"from": 1, "to": 0, "finding": found[0].id, "reason": "wrong"}})
+    )
+    text = update_readme.render_audit(results, fixes)
+    assert "| toy | 4 | 2 | 1 | 1 (25.0%) |" in text
+    assert "toy, faithful-label-unstated-number: 2 flagged, 1 upheld, 1 rejected" in text
+    assert "| toy | judge |" in text and "1/2 to 1/3" in text
+    assert update_readme.render_audit(tmp_path / "none", fixes).startswith("No audit yet")
