@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- `ragbench audit`: flags test items whose grade can't be trusted, using the flaw
+  classes and severity rules of Verifier² (arXiv 2612.50941), whose code is not released.
+  It checks BEIR test sets (missing, empty or self-judged relevant documents, judged
+  documents with unjudged copies, queries that are also corpus documents, duplicate
+  queries) and labelled answers (faithful labels on answers with unsupported numbers,
+  unfaithful labels whose span is copied from the passages, duplicates). Verdicts come
+  from a reviews file; the Audit workflow runs it over scifact, nfcorpus, arguana and
+  ragtruth-qa, and the README shows the counts.
+- `ragbench calibrate --corrections`: relabels the answers listed in a corrections file
+  before scoring. Four ragtruth-qa answers labelled faithful are corrected to unfaithful
+  in `audit/corrections/ragtruth-qa.json`, each with its finding and reason.
 - `ragbench.judges:MiniCheck`: MiniCheck-Flan-T5-Large as a faithfulness judge, with
   the `nli` extra. The contexts are joined and chunked as in the authors' code, so a
   claim can draw on more than one passage. The human-label workflow scores it on
